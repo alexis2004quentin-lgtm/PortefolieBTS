@@ -1,0 +1,6 @@
+# Dossier des PDF sources originaux (doublons de documents/) — inutile en ligne
+Document/
+
+# Fichiers système macOS
+.DS_Store
+**/.DS_Store

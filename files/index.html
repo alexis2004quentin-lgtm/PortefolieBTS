@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexis Quentin — Portfolio BTS SIO</title>
+  <meta name="description" content="Portfolio de Alexis Quentin, étudiant BTS SIO — Développement, Infrastructure, Alternance." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Halo derrière le texte */
+    .hero__glow {
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(21,101,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero__pretitle {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero__pretitle::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 6px var(--accent-cyan);
+    }
+
+    .hero__name {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e8f4ff 20%, var(--accent-cyan) 60%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero__role {
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__role .typed-cursor {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: var(--accent-cyan);
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .hero__desc {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero__desc strong { color: var(--text-primary); }
+
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Compteurs / Stats rapides ──────────────────────── */
+    .stats {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .stat-card__value {
+      font-family: var(--font-mono);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(0,229,255,0.4);
+    }
+
+    .stat-card__label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Section highlights rapide ───────────────────────── */
+    .highlights {
+      padding-bottom: 6rem;
+    }
+
+    .highlights__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hl-card {
+      padding: 2rem;
+    }
+
+    .hl-card__icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.5rem;
+    }
+
+    .hl-card__icon--net  { background: rgba(0,229,255,0.1); color: var(--accent-cyan); }
+    .hl-card__icon--dev  { background: rgba(21,101,255,0.1); color: var(--accent-blue); }
+    .hl-card__icon--sec  { background: rgba(123,47,255,0.1); color: var(--accent-purple); }
+
+    .hl-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.7rem;
+    }
+
+    .hl-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation" aria-label="Navigation principale">
+    <a href="https://www.linkedin.com/in/alexis-quentin-567057338/" target="_blank" class="nav__logo" style="display:flex; align-items:center; gap:8px;" title="Mon profil LinkedIn">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon" style="color: #0077b5;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+      <span style="color: var(--accent-cyan); font-size: 1rem;">LinkedIn</span>
+    </a>
+    <button class="nav__burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="entreprise.html">Entreprise</a></li>
+      <li><a href="e5.html">Épreuve E5</a></li>
+      <li><a href="e6.html">Épreuve E6</a></li>
+      <li><a href="veille.html">Veille</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <section class="hero">
+      <canvas id="particles-canvas"></canvas>
+      <div class="hero__glow"></div>
+      <div class="container">
+        <div class="hero__content">
+          <p class="hero__pretitle fade-in">Étudiant BTS SIO — Option SISR</p>
+          <h1 class="hero__name fade-in-2">Alexis<br>Quentin.</h1>
+          <p class="hero__role fade-in-3">
+            <span id="typed-text"></span><span class="typed-cursor"></span>
+          </p>
+          <p class="hero__desc fade-in-3">
+            Passionné par les <strong>réseaux, l'infrastructure</strong> et le <strong>développement</strong>,
+            je construis des solutions robustes et j'explore les nouvelles technologies.
+            En alternance chez <strong>Asfalia</strong> pour le groupe Loiselet & Daigremont.
+          </p>
+          <div class="hero__actions fade-in-4">
+            <a href="file:///Users/alexis/Desktop/Cours/portefolio/Document/Alexis%20cv.pdf" target="_blank" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Voir mon CV
+            </a>
+            <a href="apropos.html" class="btn btn-outline">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              En savoir plus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats__grid">
+          <div class="card stat-card fade-in">
+            <div class="stat-card__value">2</div>
+            <div class="stat-card__label">Années de formation</div>
+          </div>
+          <div class="card stat-card fade-in-2">
+            <div class="stat-card__value">4+</div>
+            <div class="stat-card__label">Projets techniques</div>
+          </div>
+          <div class="card stat-card fade-in-3">
+            <div class="stat-card__value">SISR</div>
+            <div class="stat-card__label">Option réseau & infra</div>
+          </div>
+          <div class="card stat-card fade-in-4">
+            <div class="stat-card__value">IDF</div>
+            <div class="stat-card__label">Région parisienne</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights section">
+      <div class="container">
+        <h2 class="section-title">Domaines de compétences</h2>
+        <p class="section-subtitle">Infrastructure · Réseaux · Développement</p>
+        <div class="highlights__grid">
+          <div class="card hl-card fade-in">
+            <div class="hl-card__icon hl-card__icon--net">🌐</div>
+            <h3>Réseaux & Infrastructure</h3>
+            <p>Configuration de VLAN, routage inter-VLAN, administration réseau, NAS et services systèmes.</p>
+          </div>
+          <div class="card hl-card fade-in-2">
+            <div class="hl-card__icon hl-card__icon--dev">💻</div>
+            <h3>Développement</h3>
+            <p>Développement web, scripting, automatisation. Projets créatifs incluant la création de plugins VST avec JUCE.</p>
+          </div>
+          <div class="card hl-card fade-in-3">
+            <div class="hl-card__icon hl-card__icon--sec">🛡️</div>
+            <h3>Support & Administration</h3>
+            <p>Gestion de parc informatique avec OCS/GLPI, Active Directory, configuration de postes et services mail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><footer class="footer">
+    <p>&copy; 2025 <span>Alexis Quentin</span> — Portfolio BTS SIO · Tous droits réservés</p>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    /* ── Effet machine à écrire ─────────────────────────── */
+    const phrases = [
+      'Technicien réseau & système',
+      'Développeur passionné',
+      'Alternant chez Asfalia',
+      'Étudiant BTS SIO — SISR',
+    ];
+    let pi = 0, ci = 0, deleting = false;
+    const el = document.getElementById('typed-text');
+
+    function type() {
+      const phrase = phrases[pi];
+      el.textContent = deleting ? phrase.slice(0, ci--) : phrase.slice(0, ci++);
+      if (!deleting && ci > phrase.length) {
+        setTimeout(() => { deleting = true; type(); }, 1800);
+        return;
+      }
+      if (deleting && ci < 0) {
+        deleting = false; ci = 0;
+        pi = (pi + 1) % phrases.length;
+      }
+      setTimeout(type, deleting ? 40 : 80);
+    }
+    type();
+  </script>
+</body>
+</html>
