@@ -1,6 +1,9 @@
 # Dossier des PDF sources originaux (doublons de documents/) — inutile en ligne
 Document/
 
+# Ancienne version du site (brouillon) — à ne pas publier
+files/
+
 # Fichiers système macOS
 .DS_Store
 **/.DS_Store
