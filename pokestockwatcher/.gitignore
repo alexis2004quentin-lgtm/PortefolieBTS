@@ -1,0 +1,11 @@
+# Dépendances
+node_modules/
+
+# Secrets — ne JAMAIS committer le token Discord
+.env
+
+# Base SQLite et journaux WAL
+data/
+
+# Fichiers de logs
+logs/

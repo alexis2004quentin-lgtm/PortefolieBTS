@@ -1,0 +1,10 @@
+{
+  "_doc": "Zones géographiques pour le retrait magasin (Fnac, si FNAC_STORE_PICKUP=true) et drives de référence. Ajoute autant de zones que voulu : { codePostal, ville, region }.",
+  "zones": [
+    { "codePostal": "75001", "ville": "Paris", "region": "Île-de-France" },
+    { "codePostal": "95000", "ville": "Cergy", "region": "Île-de-France" },
+    { "codePostal": "60000", "ville": "Beauvais", "region": "Hauts-de-France (Oise)" },
+    { "codePostal": "60200", "ville": "Compiègne", "region": "Hauts-de-France (Oise)" }
+  ],
+  "drives": []
+}

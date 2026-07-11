@@ -1,0 +1,23 @@
+{
+  "_doc": "Produits surveillés. Pour chaque produit : 'nom' (identifiant unique) et 'urls' par enseigne. Clés valides : fnac, cultura, amazon, carrefour, auchan-drive, leclerc-drive. Pour les drives, la valeur est un TABLEAU d'objets { url, magasin, region } (URL déjà scopée sur le drive choisi). Vérifie/complète ces URLs : elles peuvent changer côté enseigne.",
+  "produits": [
+    {
+      "nom": "Coffret Dresseur d'Élite Méga-Évolution — Flammes Fantasmagoriques",
+      "urls": {
+        "fnac": "https://www.fnac.com/Carte-a-collectionner-Pokemon-Coffret-Dresseur-d-Elite-Mega-Evolution-Flammes-Fantasmagoriques/a21585061/w-4"
+      }
+    },
+    {
+      "nom": "Coffret Dresseur d'Élite — Flamme Blanche",
+      "urls": {
+        "fnac": "https://www.fnac.com/Carte-a-collectionner-Pokemon-Coffret-Dresseur-d-Elite-Flamme-Blanche/a21575229/w-4"
+      }
+    },
+    {
+      "nom": "Coffret Dresseur d'Élite EV10 — Rivalités Destinées",
+      "urls": {
+        "fnac": "https://www.fnac.com/Carte-a-collectionner-Pokemon-EV10-Coffret-Dresseur-d-elite/a21058392/w-4"
+      }
+    }
+  ]
+}

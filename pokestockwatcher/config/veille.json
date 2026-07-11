@@ -1,0 +1,29 @@
+{
+  "_doc": "Sources de la veille actus/sorties/événements. rssFeeds : flux RSS (fiables, à privilégier). pagesOfficielles : pages scrappées avec Playwright. motsCles : filtre insensible à la casse sur titre+description ; tableau vide = tout passe.",
+  "rssFeeds": [
+    { "nom": "Pokébip", "url": "https://www.pokebip.com/news-10.rss" }
+  ],
+  "pagesOfficielles": [
+    { "nom": "Pokémon.com FR — Actualités", "url": "https://www.pokemon.com/fr/actualites/" }
+  ],
+  "motsCles": [
+    "jcc",
+    "tcg",
+    "booster",
+    "coffret",
+    "display",
+    "dresseur d'élite",
+    "elite trainer",
+    "extension",
+    "cartes",
+    "tournoi",
+    "championnat",
+    "événement",
+    "evenement",
+    "pop-up",
+    "museum",
+    "peluche",
+    "figurine",
+    "sortie"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "pokestockwatcher",
+  "version": "0.1.0",
+  "description": "Bot Discord de surveillance de stock de produits Pokémon TCG (enseignes françaises) + veille actus/sorties",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "scan:once": "node scripts/scan-once.js",
+    "veille:once": "node scripts/veille-once.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "playwright": "^1.49.1",
+    "rss-parser": "^3.13.0"
+  }
+}
