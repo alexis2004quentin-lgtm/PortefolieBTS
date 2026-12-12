@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R8 OCS Inventory et GLPI</title>
+<meta name="claude:search" content="Fiche de réalisation R8 (épreuve E5) du portfolio BTS SIO SISR : Gestion de parc et helpdesk avec OCS Inventory et GLPI. Besoin, démarche, sécurité, tests, bilan et compétences E5 mobilisées.">
+<meta name="description" content="Fiche de réalisation R8 (épreuve E5) du portfolio BTS SIO SISR : Gestion de parc et helpdesk avec OCS Inventory et GLPI. Besoin, démarche, sécurité, tests, bilan et compétences E5 mobilisées.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep aria-current=page>Épreuve E5</a>
+<a href="e6.html" class=ep>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
+
+<div class="fhead">
+<a class="back" href="e5.html">← Épreuve E5 · toutes les réalisations</a>
+<p class="kicker" style="margin:18px 0 0">Épreuve E5</p>
+<h1><span class="tag">R8</span> Gestion de parc et helpdesk avec OCS Inventory et GLPI</h1>
+</div>
+<section class="card">
+<dl class="meta">
+<div><dt>Contexte</dt><dd>Formation · École IRIS (1re année)</dd></div>
+<div><dt>Période</dt><dd>Février 2026</dd></div>
+<div><dt>Mode</dt><dd>TP individuel</dd></div>
+<div><dt>Mon rôle</dt><dd>Installation, configuration, tests</dd></div>
+</dl>
+<div style="margin-top:18px"><ul class="pills sm"><li>Debian</li><li>Apache</li><li>MariaDB</li><li>OCS Inventory</li><li>GLPI</li><li>Helpdesk</li></ul></div>
+
+</section>
+<div class="fiche">
+<nav class="toc" aria-label="Sommaire de la fiche"><b>Sommaire</b><ol><li><a href="#s1">Besoin</a></li><li><a href="#s2">Contrainte et décision</a></li><li><a href="#s3">Mise en œuvre</a></li><li><a href="#s4">Résultats</a></li><li><a href="#s5">Test du helpdesk</a></li><li><a href="#s6">Sécurité</a></li><li><a href="#s7">Bilan</a></li><li><a href="#s8">Document complet</a></li><li><a href="#s9">Compétences E5 mobilisées</a></li></ol></nav>
+<div class="sections"><section id="s1"><h2><span class="n">01</span>Besoin</h2><p>Centraliser les informations du parc et assurer le support : OCS Inventory fait l'inventaire automatique des machines, GLPI gère le matériel et les tickets d'assistance. Les deux sont installés sur un serveur Debian et reliés entre eux.</p></section><section id="s2"><h2><span class="n">02</span>Contrainte et décision</h2><p>Le sujet prévoyait une liaison avec un annuaire (LDAP / Active Directory). Mon Mac à puce Apple Silicon ne fait pas tourner de machine virtuelle Windows Server : nous avons décidé avec mon formateur, le lundi 9 février, de ne pas réaliser cette partie. J'ai créé les utilisateurs directement dans GLPI pour tester le helpdesk.</p></section><section id="s3"><h2><span class="n">03</span>Mise en œuvre</h2><ul class="txt"><li>Serveur Debian : ens160 en adresse fixe 172.20.0.10 (réseau du TP), ens256 en DHCP pour Internet et l'administration web.</li><li>Apache (serveur web) et MariaDB (base de données) installés et vérifiés <i>active (running)</i>.</li><li>OCS Inventory : alias Apache <code>/ocsreports</code> pour la console, module de communication relié à la base locale <code>ocsweb</code>.</li><li>Agents OCS installés sur les postes : ils envoient leur inventaire au serveur.</li><li>GLPI : plugin d'import qui transforme les données d'OCS en fiches de matériel.</li></ul></section><section id="s4"><h2><span class="n">04</span>Résultats</h2><p>Deux machines sont recensées automatiquement (un poste Windows et le serveur Debian). Le poste DESKTOP-17DPH54, sous Windows 11, apparaît dans le parc GLPI.</p><div class="figs"><figure><img src="assets/img/glpi-ocs.webp" alt="Figure 1 – Tableau de bord OCS : 2 machines inventoriées." width="1600" height="929" loading="lazy"><figcaption>Figure 1 – Tableau de bord OCS : 2 machines inventoriées.</figcaption></figure><figure><img src="assets/img/glpi-parc.webp" alt="Figure 2 – Le poste Windows 11 importé dans le parc GLPI." width="1600" height="947" loading="lazy"><figcaption>Figure 2 – Le poste Windows 11 importé dans le parc GLPI.</figcaption></figure></div></section><section id="s5"><h2><span class="n">05</span>Test du helpdesk</h2><p>Deux comptes : <b>user1</b>, le demandeur, et <b>tech</b>, le technicien. user1 ouvre un ticket « Problème Teams » ; tech répond avec la solution (réinstallation du cache) et clôture le ticket, qui passe au statut <i>Clos</i>.</p><figure><img src="assets/img/glpi-ticket.webp" alt="Figure 3 – Le ticket traité de bout en bout, du signalement à la clôture." width="1600" height="933" loading="lazy"><figcaption>Figure 3 – Le ticket traité de bout en bout, du signalement à la clôture.</figcaption></figure><div class="scroll"><table class="stack"><thead><tr><th scope="col">Test</th><th scope="col">Résultat attendu</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td data-l="Test">Agent OCS sur un poste</td><td data-l="Résultat attendu">Le poste apparaît dans OCS</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Import dans GLPI</td><td data-l="Résultat attendu">Fiche de matériel créée</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Cycle d'un ticket</td><td data-l="Résultat attendu">Ouvert, traité puis clos</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Liaison LDAP</td><td data-l="Résultat attendu">Comptes importés de l'annuaire</td><td data-l="Résultat">Non réalisée (décision avec le formateur)</td></tr></tbody></table></div></section><section id="s6"><h2><span class="n">06</span>Sécurité</h2><p>La base OCS utilise les identifiants d'installation <code>ocs/ocs</code> ; la console affiche d'ailleurs une alerte de sécurité à ce sujet (figure 1). En production, il faut un mot de passe fort pour la base, supprimer les fichiers d'installation et passer la console en HTTPS.</p></section><section id="s7"><h2><span class="n">07</span>Bilan</h2><p>Avec un agent, l'inventaire est complet sans saisie manuelle. Chez Asfalia, la base d'inventaire est tenue par l'équipe et les tickets passent par un outil interne (<a href="r4-parc-macbook.html">R4</a>, <a href="r1-support-utilisateurs.html">R1</a>) : ce TP m'a montré ce qu'un outil comme GLPI automatise.</p></section><section id="s8"><h2><span class="n">08</span>Document complet</h2><p>Compte rendu complet du projet (compte rendu OCS Inventory et GLPI, 11 pages). <a href="documents/TP_OCS_GLPI_Gestion_de_parc.pdf">Ouvrir ou télécharger le PDF</a>.</p>
+<iframe class="pdf" src="documents/TP_OCS_GLPI_Gestion_de_parc.pdf#view=FitH" title="compte rendu OCS Inventory et GLPI, 11 pages" loading="lazy"></iframe></section><section id="s9"><h2><span class="n">09</span>Compétences E5 mobilisées</h2><h3>Gérer le patrimoine informatique</h3><ul class="txt"><li>Recenser et identifier les ressources numériques</li></ul><h3>Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution</h3><ul class="txt"><li>Collecter, suivre et orienter des demandes</li></ul><h3>Mettre à disposition des utilisateurs un service informatique</h3><ul class="txt"><li>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service</li><li>Déployer un service</li></ul></section><nav class="jump" aria-label="Autres fiches"><a href="r5-sauvegarde-time-machine.html">← R5 · Sauvegardes Time Machine</a><a href="e5.html">Épreuve E5</a></nav></div>
+</div>
+
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
+</body>
+</html>

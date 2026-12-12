@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R11 Téléphonie IP VoxLAN</title>
+<meta name="claude:search" content="Fiche de réalisation R11 (épreuve E6) du portfolio BTS SIO SISR : Projet VoxLAN : téléphonie sur IP avec Cisco CallManager Express. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="description" content="Fiche de réalisation R11 (épreuve E6) du portfolio BTS SIO SISR : Projet VoxLAN : téléphonie sur IP avec Cisco CallManager Express. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep>Épreuve E5</a>
+<a href="e6.html" class=ep aria-current=page>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
+
+<div class="fhead">
+<a class="back" href="e6.html">← Épreuve E6 · toutes les réalisations</a>
+<p class="kicker" style="margin:18px 0 0;color:var(--ok)">Épreuve E6 · réalisation présentée à l'épreuve</p>
+<h1><span class="tag e6">R11</span> Projet VoxLAN : téléphonie sur IP avec Cisco CallManager Express</h1>
+</div>
+<section class="card">
+<dl class="meta">
+<div><dt>Contexte</dt><dd>Formation · École IRIS (2e année)</dd></div>
+<div><dt>Période</dt><dd>Décembre 2026</dd></div>
+<div><dt>Mode</dt><dd>Projet de cours</dd></div>
+<div><dt>Mon rôle</dt><dd>Configuration, tests, compte rendu</dd></div>
+</dl>
+<div style="margin-top:18px"><ul class="pills sm"><li>Packet Tracer</li><li>Cisco CME</li><li>VLAN voix</li><li>802.1Q</li><li>DHCP option 150</li><li>SCCP</li></ul></div>
+
+</section>
+<div class="fiche">
+<nav class="toc" aria-label="Sommaire de la fiche"><b>Sommaire</b><ol><li><a href="#s1">Fiche descriptive E6</a></li><li><a href="#s2">Besoin</a></li><li><a href="#s3">Plan d&#x27;adressage</a></li><li><a href="#s4">Mise en œuvre</a></li><li><a href="#s5">Tests</a></li><li><a href="#s6">Sécurité et pistes</a></li><li><a href="#s7">Lien avec l&#x27;entreprise</a></li><li><a href="#s8">Bilan</a></li><li><a href="#s9">Document complet</a></li><li><a href="#s10">Compétences E6 mobilisées</a></li><li><a href="#s11">Compétences du bloc 1 aussi mobilisées</a></li></ol></nav>
+<div class="sections"><section id="s1"><h2><span class="n">01</span>Fiche descriptive E6</h2><dl class="desc"><dt>Intitulé</dt><dd>Projet VoxLAN : téléphonie sur IP avec Cisco CallManager Express</dd><dt>Situation</dt><dd>Formation</dd><dt>Lieu de réalisation</dt><dd>École IRIS Paris, Cisco Packet Tracer</dd><dt>Période</dt><dd>Décembre 2026</dd><dt>Modalité</dt><dd>Vécue, projet de cours</dd><dt>Contexte</dt><dd>Faire passer la téléphonie par le réseau des ordinateurs d&#x27;un petit site : un câble par bureau, la voix séparée des données.</dd><dt>Ressources et outils</dt><dd>Cisco Packet Tracer, routeur Cisco 2811 avec CallManager Express, switch Cisco, trois téléphones IP, deux serveurs, sujet du projet.</dd><dt>Résultat attendu</dt><dd>Chaque téléphone reçoit son adresse et son numéro, s&#x27;enregistre sur le standard et appelle les autres postes ; les PC restent dans leur VLAN de données.</dd><dt>Contraintes</dt><dd>Simulateur imposé, plan d&#x27;adressage voix et données à respecter, matériel limité à celui de Packet Tracer.</dd><dt>Documentation</dt><dd><a href="documents/Projet_VoxLAN_ToIP.pdf">Compte rendu du projet VoxLAN, 17 pages (PDF)</a></dd><dt>Fiche officielle</dt><dd><a href="documents/Fiche_E6_R11_Telephonie_IP_VoxLAN.pdf">Annexe 7-1-A remplie (PDF)</a></dd></dl></section><section id="s2"><h2><span class="n">02</span>Besoin</h2><p>Faire passer le téléphone par le même réseau que les ordinateurs (ToIP) plutôt que par une ligne séparée : trois téléphones, trois ordinateurs, deux serveurs et un routeur qui sert de standard. Chaque PC est branché derrière un téléphone : un seul câble par bureau.</p><figure><img src="assets/img/toip-topo.webp" alt="Figure 1 – Topologie Packet Tracer : site ToIP (au centre et à droite) et second réseau (à gauche)." width="1500" height="707" loading="lazy"><figcaption>Figure 1 – Topologie Packet Tracer : site ToIP (au centre et à droite) et second réseau (à gauche).</figcaption></figure></section><section id="s3"><h2><span class="n">03</span>Plan d&#x27;adressage</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Réseau</th><th scope="col">VLAN</th><th scope="col">Adresse</th><th scope="col">Passerelle</th></tr></thead><tbody><tr><td data-l="Réseau">Voix</td><td data-l="VLAN">5 « PHONES »</td><td data-l="Adresse">172.16.5.0/24</td><td data-l="Passerelle">172.16.5.1</td></tr><tr><td data-l="Réseau">Données</td><td data-l="VLAN">10 « DATA »</td><td data-l="Adresse">172.16.10.0/24</td><td data-l="Passerelle">172.16.10.1</td></tr><tr><td data-l="Réseau">Second réseau</td><td data-l="VLAN">1 (Switch1)</td><td data-l="Adresse">172.20.0.0/24</td><td data-l="Passerelle">172.20.0.1</td></tr></tbody></table></div></section><section id="s4"><h2><span class="n">04</span>Mise en œuvre</h2><ol class="txt"><li><b>Switch</b> : VLAN 5 pour la voix, VLAN 10 pour les données ; sur les ports des téléphones, <code>switchport voice vlan 5</code> : un seul port porte les deux VLAN. Lien vers le routeur en trunk 802.1Q.</li><li><b>Routeur UCME (Cisco 2811)</b> : une sous-interface par VLAN (router-on-a-stick) et un port vers le second réseau.</li><li><b>DHCP voix</b> sur un routeur dédié : pool PHONES avec l'option 150, qui donne au téléphone l'adresse du standard.</li><li><b>CallManager Express</b> : numéros 5001 à 5004, téléphones déclarés par leur adresse MAC, une ligne par touche.</li></ol><div class="cmd">ip dhcp pool PHONES
+ network 172.16.5.0 255.255.255.0
+ default-router 172.16.5.1
+ option 150 ip 172.16.5.1</div></section><section id="s5"><h2><span class="n">05</span>Tests</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Test</th><th scope="col">Résultat attendu</th><th scope="col">Résultat obtenu</th></tr></thead><tbody><tr><td data-l="Test">VLAN et trunk</td><td data-l="Résultat attendu">VLAN 5 et 10 transportés</td><td data-l="Résultat obtenu">Fa0/11 en trunk, VLAN 1, 5, 10 actifs</td></tr><tr><td data-l="Test">DHCP voix</td><td data-l="Résultat attendu">Une adresse par téléphone</td><td data-l="Résultat obtenu">Baux 172.16.5.6, .7 et .8</td></tr><tr><td data-l="Test">Enregistrement CME</td><td data-l="Résultat attendu">3 postes enregistrés</td><td data-l="Résultat obtenu">ephone 1 à 3 REGISTERED (5001 à 5003)</td></tr><tr><td data-l="Test">Appel</td><td data-l="Résultat attendu">5001 joint 5002</td><td data-l="Résultat obtenu">Ring Out, puis Connected</td></tr><tr><td data-l="Test">Accès inter-réseaux</td><td data-l="Résultat attendu">PC0 atteint Server1</td><td data-l="Résultat obtenu">Page web de 172.20.0.200 affichée</td></tr></tbody></table></div><div class="figs"><figure><img src="assets/img/toip-register.webp" alt="Figure 2 – show ephone : les trois postes sont enregistrés." width="452" height="149" loading="lazy"><figcaption>Figure 2 – show ephone : les trois postes sont enregistrés.</figcaption></figure><figure><img src="assets/img/toip-appel.webp" alt="Figure 3 – Le 5002 en communication avec le 5001." width="634" height="412" loading="lazy"><figcaption>Figure 3 – Le 5002 en communication avec le 5001.</figcaption></figure></div></section><section id="s6"><h2><span class="n">06</span>Sécurité et pistes</h2><ul class="txt"><li>La voix et les données sont séparées : un gros téléchargement ne coupe pas un appel, et les deux réseaux restent isolés.</li><li>À ajouter : mot de passe <code>enable secret</code>, accès à distance en SSH plutôt qu'en Telnet, noms d'équipements.</li><li>Sauvegarder les configurations (<code>copy running-config startup-config</code>) : sinon un redémarrage les efface.</li></ul></section><section id="s7"><h2><span class="n">07</span>Lien avec l&#x27;entreprise</h2><p>Chez Asfalia, je déploie des téléphones Mitel (<a href="r3-telephones-ip-mitel.html">R3</a>). Dans Packet Tracer, le téléphone avait besoin de son adaptateur secteur ; en entreprise, le switch PoE l'alimente par le câble réseau.</p></section><section id="s8"><h2><span class="n">08</span>Bilan</h2><p>Le projet réunit les briques d'une téléphonie IP d'entreprise : VLAN voix et données, trunk 802.1Q, routage router-on-a-stick, DHCP avec option 150 et standard CallManager Express. Il m'a aidé à comprendre ce qui se passe quand je branche un téléphone au bureau.</p></section><section id="s9"><h2><span class="n">09</span>Document complet</h2><p>Compte rendu complet du projet (compte rendu du projet VoxLAN, 17 pages). <a href="documents/Projet_VoxLAN_ToIP.pdf">Ouvrir ou télécharger le PDF</a>.</p>
+<iframe class="pdf" src="documents/Projet_VoxLAN_ToIP.pdf#view=FitH" title="compte rendu du projet VoxLAN, 17 pages" loading="lazy"></iframe></section><section id="s10"><h2><span class="n">10</span>Compétences E6 mobilisées</h2><div class="c6"><div class="it"><span class="cd">01</span><b>Concevoir une solution d&#x27;infrastructure réseau</b><p>Plan d&#x27;adressage par VLAN (voix 5, données 10), choix du router-on-a-stick et d&#x27;un seul câble par bureau.</p></div><div class="it"><span class="cd">02</span><b>Installer, tester et déployer une solution d&#x27;infrastructure réseau</b><p>VLAN et trunk, sous-interfaces, DHCP avec option 150, CallManager Express, appels de test, compte rendu de 17 pages.</p></div><div class="it"><span class="cd">03</span><b>Exploiter, dépanner et superviser une solution d&#x27;infrastructure réseau</b><p>Contrôles avec show ephone, show vlan brief et show interfaces trunk ; pistes de sécurisation (SSH, enable secret, sauvegarde des configurations).</p></div></div></section><section id="s11"><h2><span class="n">11</span>Compétences du bloc 1 aussi mobilisées</h2><p class="muted small">Elles figurent dans le <a href="e5.html#synthese">tableau de synthèse E5</a>.</p><h3>Travailler en mode projet</h3><ul class="txt"><li>Analyser les objectifs et les modalités d&#x27;organisation d&#x27;un projet</li></ul><h3>Mettre à disposition des utilisateurs un service informatique</h3><ul class="txt"><li>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service</li><li>Déployer un service</li></ul></section><nav class="jump" aria-label="Autres fiches"><a href="r10-haute-disponibilite.html">← R10 · Haute disponibilité</a><a href="e6.html">Épreuve E6</a></nav></div>
+</div>
+
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,149 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entreprise — Asfalia · Alexis Quentin</title>
-  <meta name="description" content="Présentation de l'alternance d'Alexis Quentin chez Asfalia (groupe Loiselet & Daigremont) et de ses missions techniques." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entreprise Asfalia</title>
+<meta name="claude:search" content="Présentation d&#x27;Asfalia, filiale du groupe Loiselet &amp; Daigremont, où Alexis Quentin est technicien support en alternance. Schéma simplifié du système d&#x27;information (MacBook, téléphones IP, switchs PoE, AD, DHCP, NAS, pfSense) et liste des missions.">
+<meta name="description" content="Présentation d&#x27;Asfalia, filiale du groupe Loiselet &amp; Daigremont, où Alexis Quentin est technicien support en alternance. Schéma simplifié du système d&#x27;information (MacBook, téléphones IP, switchs PoE, AD, DHCP, NAS, pfSense) et liste des missions.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html" aria-current=page>Entreprise</a>
+<a href="e5.html" class=ep>Épreuve E5</a>
+<a href="e6.html" class=ep>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo"><span class="bracket">&lt;</span>AQ<span class="bracket">/&gt;</span><span class="blink"></span></a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="entreprise.html">Entreprise</a></li>
-        <li><a href="e4.html">E4</a></li>
-        <li><a href="e5.html">E5</a></li>
-        <li><a href="veille.html">Veille</a></li>
-        <li><a href="apropos.html">À propos</a></li>
-      </ul>
-    </div>
-  </nav>
+<div>
+<p class="kicker">Organisation d'accueil</p>
+<h1>Asfalia, mon entreprise d'alternance</h1>
+<p class="lead">Je suis technicien support en alternance chez Asfalia depuis août 2025. Cette page présente l'entreprise, le réseau du groupe, le système d'information dans lequel je travaille et les missions qui m'ont été confiées.</p>
+</div>
 
-  <!-- ===== PAGE HEADER ===== -->
-  <header class="page-header">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">~/</a> / entreprise</div>
-      <h1>Asfalia <span class="hl">— Mon alternance</span></h1>
-      <p>
-        Technicien informatique en alternance chez <strong>Asfalia</strong>, prestataire IT
-        du groupe <strong>Loiselet &amp; Daigremont</strong>. J'y interviens sur l'infrastructure
-        réseau, le stockage et le support utilisateur au quotidien.
-      </p>
-    </div>
-  </header>
+<section class="card" style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between">
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+<img class="logo" src="assets/img/logo-asfalia.png" alt="Logo Asfalia" width="160" height="80" style="width:160px">
+<h2 style="margin:0">SAS Asfalia</h2>
+</div>
+<ul class="pills"><li>Alternance depuis août 2025</li></ul>
+</div>
+<dl class="meta">
+<div><dt>Groupe</dt><dd>Filiale du groupe Loiselet &amp; Daigremont</dd></div>
+<div><dt>Activité</dt><dd>Ingénierie, études techniques et services informatiques (établissement de Courbevoie, 92400)</dd></div>
+<div><dt>Parc informatique</dt><dd>Plus de 400 postes, entièrement sur MacBook (macOS)</dd></div>
+<div><dt>Mon poste</dt><dd>Technicien support en alternance, BTS SIO SISR</dd></div>
+<div><dt>Tuteur</dt><dd>Guillaume Goletto</dd></div>
+</dl>
+</section>
 
-  <!-- ===== META INFOS ===== -->
-  <section class="section-pad" style="padding-bottom:0">
-    <div class="container">
-      <div class="meta-grid fade-in">
-        <div class="meta-card"><div class="k">Entreprise</div><div class="v">Asfalia</div></div>
-        <div class="meta-card"><div class="k">Client</div><div class="v">Loiselet &amp; Daigremont</div></div>
-        <div class="meta-card"><div class="k">Localisation</div><div class="v">Île-de-France</div></div>
-        <div class="meta-card"><div class="k">Contrat</div><div class="v">Alternance BTS SIO SISR</div></div>
-        <div class="meta-card"><div class="k">Secteur</div><div class="v">IT Services</div></div>
-      </div>
-    </div>
-  </section>
+<section class="card reseau" id="reseau">
+<h2>Le réseau du groupe Loiselet &amp; Daigremont</h2>
+<p>Le serveur principal du groupe est à Courbevoie, sur mon site. Chaque agence a un routeur qui monte un tunnel VPN vers le réseau de Courbevoie : les postes de l'agence accèdent au serveur principal comme s'ils étaient sur place, à travers Internet mais dans un tunnel chiffré. Un routeur d'agence en panne coupe donc l'agence du serveur principal : son remplacement se prépare avec soin (voir <a href="r6-baies-reseau.html">R6</a>).</p>
+<div class="topo" style="margin-top:18px">
+<div class="lab"><span>22 sites · schéma simplifié, sans adresses ni matériel</span><span><b>- -</b> tunnel VPN site à site · <b>●</b> trafic illustratif</span></div>
+<div class="sc"><svg class="net" viewBox="0 0 1080 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma du réseau du groupe Loiselet &amp; Daigremont : le site principal de Courbevoie, qui héberge le serveur principal, est relié par un tunnel VPN au routeur de chacune des 21 agences (Paris, Hauts-de-Seine, Yvelines, Val-d&#x27;Oise, Est parisien, Essonne, Nantes et Mérignac)."><circle class="ring" cx="540" cy="300" r="128"/><circle class="ring" cx="540" cy="300" r="214"/><path class="lk vpn" d="M208 74.0 C314.0 74.0 314.0 247.0 420 247.0"/><path class="lk vpn" d="M208 118.0 C314.0 118.0 314.0 257.6 420 257.6"/><path class="lk vpn" d="M208 162.0 C314.0 162.0 314.0 268.2 420 268.2"/><path class="lk vpn" d="M208 206.0 C314.0 206.0 314.0 278.8 420 278.8"/><path class="lk vpn" d="M208 250.0 C314.0 250.0 314.0 289.4 420 289.4"/><path class="lk vpn" d="M208 294.0 C314.0 294.0 314.0 300.0 420 300.0"/><path class="lk vpn" d="M208 368.0 C314.0 368.0 314.0 310.6 420 310.6"/><path class="lk vpn" d="M208 412.0 C314.0 412.0 314.0 321.2 420 321.2"/><path class="lk vpn" d="M208 456.0 C314.0 456.0 314.0 331.8 420 331.8"/><path class="lk vpn" d="M208 500.0 C314.0 500.0 314.0 342.4 420 342.4"/><path class="lk vpn" d="M208 544.0 C314.0 544.0 314.0 353.0 420 353.0"/><path class="lk vpn" d="M872 60.0 C766.0 60.0 766.0 247.0 660 247.0"/><path class="lk vpn" d="M872 104.0 C766.0 104.0 766.0 258.8 660 258.8"/><path class="lk vpn" d="M872 148.0 C766.0 148.0 766.0 270.6 660 270.6"/><path class="lk vpn" d="M872 222.0 C766.0 222.0 766.0 282.3 660 282.3"/><path class="lk vpn" d="M872 266.0 C766.0 266.0 766.0 294.1 660 294.1"/><path class="lk vpn" d="M872 310.0 C766.0 310.0 766.0 305.9 660 305.9"/><path class="lk vpn" d="M872 384.0 C766.0 384.0 766.0 317.7 660 317.7"/><path class="lk vpn" d="M872 428.0 C766.0 428.0 766.0 329.4 660 329.4"/><path class="lk vpn" d="M872 502.0 C766.0 502.0 766.0 341.2 660 341.2"/><path class="lk vpn" d="M872 546.0 C766.0 546.0 766.0 353.0 660 353.0"/><circle class="pkt g" r="3"><animateMotion path="M208 74.0 C314.0 74.0 314.0 247.0 420 247.0" dur="2.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M420 257.6 C314.0 257.6 314.0 118.0 208 118.0" dur="2.97s" begin="2.4400000000000004s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M208 162.0 C314.0 162.0 314.0 268.2 420 268.2" dur="3.34s" begin="1.92s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M420 278.8 C314.0 278.8 314.0 206.0 208 206.0" dur="3.71s" begin="2.12s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M208 250.0 C314.0 250.0 314.0 289.4 420 289.4" dur="4.08s" begin="1.2400000000000002s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M420 300.0 C314.0 300.0 314.0 294.0 208 294.0" dur="4.45s" begin="1.7999999999999998s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M208 368.0 C314.0 368.0 314.0 310.6 420 310.6" dur="2.92s" begin="1.58s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M420 321.2 C314.0 321.2 314.0 412.0 208 412.0" dur="3.29s" begin="2.87s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M208 456.0 C314.0 456.0 314.0 331.8 420 331.8" dur="3.66s" begin="1.6400000000000006s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M420 342.4 C314.0 342.4 314.0 500.0 208 500.0" dur="4.03s" begin="3.29s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M208 544.0 C314.0 544.0 314.0 353.0 420 353.0" dur="4.4s" begin="1.700000000000001s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M872 60.0 C766.0 60.0 766.0 247.0 660 247.0" dur="2.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M660 258.8 C766.0 258.8 766.0 104.0 872 104.0" dur="2.97s" begin="2.4400000000000004s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M872 148.0 C766.0 148.0 766.0 270.6 660 270.6" dur="3.34s" begin="1.92s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M660 282.3 C766.0 282.3 766.0 222.0 872 222.0" dur="3.71s" begin="2.12s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M872 266.0 C766.0 266.0 766.0 294.1 660 294.1" dur="4.08s" begin="1.2400000000000002s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M660 305.9 C766.0 305.9 766.0 310.0 872 310.0" dur="4.45s" begin="1.7999999999999998s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M872 384.0 C766.0 384.0 766.0 317.7 660 317.7" dur="2.92s" begin="1.58s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M660 329.4 C766.0 329.4 766.0 428.0 872 428.0" dur="3.29s" begin="2.87s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3"><animateMotion path="M872 502.0 C766.0 502.0 766.0 341.2 660 341.2" dur="3.66s" begin="1.6400000000000006s" repeatCount="indefinite"/></circle><circle class="pkt" r="3"><animateMotion path="M660 353.0 C766.0 353.0 766.0 546.0 872 546.0" dur="4.03s" begin="3.29s" repeatCount="indefinite"/></circle><text class="gh" x="26" y="44">PARIS · 6</text><text class="gh" x="26" y="338">HAUTS-DE-SEINE · 5</text><text class="gh" x="874" y="30">YVELINES · VAL-D&#x27;OISE · 3</text><text class="gh" x="874" y="192">EST PARISIEN · 3</text><text class="gh" x="874" y="354">ESSONNE · 2</text><text class="gh" x="874" y="472">RÉGIONS · 2</text><g class="n"><rect x="24" y="56" width="184" height="36" rx="8"/><text x="38" y="72">Paris 12e</text><text class="s" x="38" y="85">75012</text></g><circle class="led" cx="199" cy="74.0" r="3"/><g class="n"><rect x="24" y="100" width="184" height="36" rx="8"/><text x="38" y="116">Paris 13e</text><text class="s" x="38" y="129">75013</text></g><circle class="led" cx="199" cy="118.0" r="3"/><g class="n"><rect x="24" y="144" width="184" height="36" rx="8"/><text x="38" y="160">Paris 15e</text><text class="s" x="38" y="173">75015</text></g><circle class="led" cx="199" cy="162.0" r="3"/><g class="n"><rect x="24" y="188" width="184" height="36" rx="8"/><text x="38" y="204">Paris 16e</text><text class="s" x="38" y="217">75016</text></g><circle class="led" cx="199" cy="206.0" r="3"/><g class="n"><rect x="24" y="232" width="184" height="36" rx="8"/><text x="38" y="248">Paris 17e</text><text class="s" x="38" y="261">75017</text></g><circle class="led" cx="199" cy="250.0" r="3"/><g class="n"><rect x="24" y="276" width="184" height="36" rx="8"/><text x="38" y="292">Paris 19e</text><text class="s" x="38" y="305">75019</text></g><circle class="led" cx="199" cy="294.0" r="3"/><g class="n"><rect x="24" y="350" width="184" height="36" rx="8"/><text x="38" y="366">Boulogne-Billancourt</text><text class="s" x="38" y="379">92100 · siège social</text></g><circle class="led" cx="199" cy="368.0" r="3"/><g class="n"><rect x="24" y="394" width="184" height="36" rx="8"/><text x="38" y="410">Neuilly-sur-Seine</text><text class="s" x="38" y="423">92200 · patrimoine</text></g><circle class="led" cx="199" cy="412.0" r="3"/><g class="n"><rect x="24" y="438" width="184" height="36" rx="8"/><text x="38" y="454">Clamart</text><text class="s" x="38" y="467">92140</text></g><circle class="led" cx="199" cy="456.0" r="3"/><g class="n"><rect x="24" y="482" width="184" height="36" rx="8"/><text x="38" y="498">Montrouge</text><text class="s" x="38" y="511">92120</text></g><circle class="led" cx="199" cy="500.0" r="3"/><g class="n"><rect x="24" y="526" width="184" height="36" rx="8"/><text x="38" y="542">Meudon-la-Forêt</text><text class="s" x="38" y="555">92360</text></g><circle class="led" cx="199" cy="544.0" r="3"/><g class="n"><rect x="872" y="42" width="184" height="36" rx="8"/><text x="890" y="58">Versailles</text><text class="s" x="890" y="71">78000</text></g><circle class="led" cx="880" cy="60.0" r="3"/><g class="n"><rect x="872" y="86" width="184" height="36" rx="8"/><text x="890" y="102">Poissy</text><text class="s" x="890" y="115">78300</text></g><circle class="led" cx="880" cy="104.0" r="3"/><g class="n"><rect x="872" y="130" width="184" height="36" rx="8"/><text x="890" y="146">Franconville</text><text class="s" x="890" y="159">95130</text></g><circle class="led" cx="880" cy="148.0" r="3"/><g class="n"><rect x="872" y="204" width="184" height="36" rx="8"/><text x="890" y="220">Vincennes</text><text class="s" x="890" y="233">94300</text></g><circle class="led" cx="880" cy="222.0" r="3"/><g class="n"><rect x="872" y="248" width="184" height="36" rx="8"/><text x="890" y="264">Créteil</text><text class="s" x="890" y="277">94000</text></g><circle class="led" cx="880" cy="266.0" r="3"/><g class="n"><rect x="872" y="292" width="184" height="36" rx="8"/><text x="890" y="308">Bussy-Saint-Georges</text><text class="s" x="890" y="321">77600</text></g><circle class="led" cx="880" cy="310.0" r="3"/><g class="n"><rect x="872" y="366" width="184" height="36" rx="8"/><text x="890" y="382">Orsay</text><text class="s" x="890" y="395">91400</text></g><circle class="led" cx="880" cy="384.0" r="3"/><g class="n"><rect x="872" y="410" width="184" height="36" rx="8"/><text x="890" y="426">Chilly-Mazarin</text><text class="s" x="890" y="439">91380</text></g><circle class="led" cx="880" cy="428.0" r="3"/><g class="n"><rect x="872" y="484" width="184" height="36" rx="8"/><text x="890" y="500">Nantes</text><text class="s" x="890" y="513">44000 · Atlantique</text></g><circle class="led" cx="880" cy="502.0" r="3"/><g class="n"><rect x="872" y="528" width="184" height="36" rx="8"/><text x="890" y="544">Mérignac</text><text class="s" x="890" y="557">33700 · Bordeaux</text></g><circle class="led" cx="880" cy="546.0" r="3"/><g class="n hub"><rect x="420" y="225" width="240" height="150" rx="10"/><text class="t" x="440" y="259">COURBEVOIE</text><text class="s" x="440" y="279">site principal · 92400</text><path class="sep" d="M440 293 H640"/><text x="440" y="317">serveur principal</text><text class="s" x="440" y="336">réseau central du groupe</text><text class="s ok" x="440" y="355">arrivée des 21 tunnels VPN</text></g></svg></div>
+</div>
+<div class="facts" aria-label="Le groupe en chiffres">
+<div><span class="k">sites</span><strong>22</strong><span>dont Courbevoie, site principal</span></div>
+<div><span class="k">tunnels VPN</span><strong>21</strong><span>un par agence, vers Courbevoie</span></div>
+<div><span class="k">Île-de-France</span><strong>20</strong><span>sites à Paris et autour</span></div>
+<div><span class="k">régions</span><strong>2</strong><span>Nantes et Mérignac (Bordeaux)</span></div>
+</div>
+<details><summary>Liste des 21 agences</summary><div class="ag"><div><b>PARIS</b>Paris 12e, Paris 13e, Paris 15e, Paris 16e, Paris 17e, Paris 19e</div><div><b>HAUTS-DE-SEINE</b>Boulogne-Billancourt, Neuilly-sur-Seine, Clamart, Montrouge, Meudon-la-Forêt</div><div><b>YVELINES · VAL-D&#x27;OISE</b>Versailles, Poissy, Franconville</div><div><b>EST PARISIEN</b>Vincennes, Créteil, Bussy-Saint-Georges</div><div><b>ESSONNE</b>Orsay, Chilly-Mazarin</div><div><b>RÉGIONS</b>Nantes, Mérignac</div></div>
+<p class="small muted" style="margin-top:10px">Source : <a href="https://www.loiselet-daigremont.com/page.php?id=4_3_2">coordonnées des agences sur le site du groupe</a>, relevées en décembre 2026.</p></details>
+</section>
 
-  <!-- ===== MISSIONS ===== -->
-  <section class="section-pad">
-    <div class="container">
-      <div class="section-head fade-in">
-        <span class="section-kicker">Missions</span>
-        <h2 class="section-title">Ce que je réalise <span class="hl">sur le terrain</span></h2>
-        <p class="section-subtitle">Trois axes principaux qui structurent mon quotidien de technicien.</p>
-      </div>
+<section class="card">
+<h2>Le système d'information de mon poste</h2>
+<p>Le schéma ci-dessous montre les éléments sur lesquels j'interviens. Il est volontairement simplifié : je n'y indique ni adresses IP, ni noms de serveurs, ni plan des locaux.</p>
+<div class="schema" role="img" aria-label="Schéma simplifié : postes et téléphones reliés aux switchs PoE de la baie, qui donnent accès aux services">
+<div class="col"><b>Utilisateurs</b>
+<div class="box">MacBook (macOS)<small>plus de 400 postes</small></div>
+<div class="box">Téléphones IP Mitel<small>alimentés par le câble réseau (PoE)</small></div>
+<div class="box ext">Utilisateurs à distance<small>connexion par VPN</small></div>
+</div>
+<div class="col"><b>Baies réseau</b>
+<div class="box">Switchs PoE<small>Cisco, HP Aruba</small></div>
+<div class="box">Routeur</div>
+<div class="box">Pare-feu pfSense<small>accès VPN des utilisateurs</small></div>
+</div>
+<div class="col"><b>Services</b>
+<div class="box">Active Directory<small>comptes et groupes</small></div>
+<div class="box">Serveur DHCP<small>machine virtuelle sur un serveur externe</small></div>
+<div class="box">NAS Synology<small>sauvegardes Time Machine</small></div>
+<div class="box">Outil de tickets et base d'inventaire<small>logiciels internes de l'entreprise</small></div>
+</div>
+</div>
+<p class="small muted" style="margin-top:14px">Environnement technique simplifié de mon poste à Courbevoie.</p>
+</section>
 
-      <div class="grid-3">
-        <article class="card mission-card fade-in">
-          <div class="mhead">
-            <span class="mission-num">01</span>
-            <h3>Configuration de NAS</h3>
-          </div>
-          <p>
-            Installation et configuration de serveurs NAS Synology pour la gestion centralisée
-            des données. Partages réseau, droits d'accès et stratégies de sauvegarde automatisée.
-          </p>
-          <div class="tag-row">
-            <span class="tag">Synology DSM</span>
-            <span class="tag">SMB/CIFS</span>
-            <span class="tag">RAID</span>
-            <span class="tag">Backup</span>
-          </div>
-        </article>
+<div class="cols">
+<section class="card">
+<h2>Mes missions</h2>
+<p>Chaque mission a sa fiche de réalisation, rattachée à l'épreuve E5 ou E6 :</p>
+<ul class="txt" style="margin-top:10px"><li><a href="r1-support-utilisateurs.html">R1 · Support aux utilisateurs d&#x27;un parc de MacBook</a><span class="ep-tag">E5</span></li><li><a href="r2-comptes-ad-vpn.html">R2 · Gestion des comptes Active Directory et des accès VPN pfSense</a><span class="ep-tag">E5</span></li><li><a href="r3-telephones-ip-mitel.html">R3 · Déploiement des téléphones IP Mitel en PoE avec le serveur DHCP</a><span class="ep-tag e6">E6</span></li><li><a href="r4-parc-macbook.html">R4 · Gestion du parc de MacBook : recensement et changement de postes</a><span class="ep-tag">E5</span></li><li><a href="r5-sauvegarde-time-machine.html">R5 · Sauvegarde des MacBook sur NAS Synology avec Time Machine</a><span class="ep-tag">E5</span></li><li><a href="r6-baies-reseau.html">R6 · Remplacement d&#x27;équipements dans les baies réseau</a><span class="ep-tag e6">E6</span></li></ul>
+</section>
+<section class="card">
+<h2>Comment je travaille</h2>
+<ul class="txt">
+<li>Les demandes arrivent par l'outil de tickets de l'entreprise et par mail.</li>
+<li>Je traite ce qui relève de mon niveau et je remonte le reste à mon tuteur.</li>
+<li>Les interventions qui coupent le réseau (remplacement d'un switch, d'un routeur ou d'un NAS) sont préparées et validées avec lui avant.</li>
+<li>Chaque mouvement de matériel est reporté dans la base d'inventaire.</li>
+</ul>
+</section>
+</div>
 
-        <article class="card mission-card fade-in-2">
-          <div class="mhead">
-            <span class="mission-num">02</span>
-            <h3>Réseaux &amp; VLAN</h3>
-          </div>
-          <p>
-            Conception et déploiement d'architecture réseau segmentée via VLANs. Configuration
-            des switches managés, routage inter-VLAN et sécurisation des flux.
-          </p>
-          <div class="tag-row">
-            <span class="tag">VLAN</span>
-            <span class="tag">Cisco IOS</span>
-            <span class="tag">802.1Q</span>
-            <span class="tag">Routage</span>
-          </div>
-        </article>
-
-        <article class="card mission-card fade-in-3">
-          <div class="mhead">
-            <span class="mission-num">03</span>
-            <h3>Support technicien</h3>
-          </div>
-          <p>
-            Support utilisateur N1/N2 : comptes mail (IMAP/POP), déploiement de postes,
-            résolution d'incidents, accompagnement utilisateurs.
-          </p>
-          <div class="tag-row">
-            <span class="tag">IMAP/POP3</span>
-            <span class="tag">Windows 10/11</span>
-            <span class="tag">Active Directory</span>
-            <span class="tag">Ticketing</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA ===== -->
-  <section class="section-pad" style="padding-top:0">
-    <div class="container">
-      <div class="card fade-in" style="text-align:center; padding:46px 28px;">
-        <h2 class="section-title" style="margin-bottom:14px">Voir les <span class="hl">réalisations</span></h2>
-        <p class="section-subtitle" style="max-width:600px; margin:0 auto 28px">
-          Ces missions alimentent directement mes épreuves E5 et E6.
-        </p>
-        <div class="hero-btns" style="justify-content:center">
-          <a href="e4.html" class="btn btn-outline">Épreuve E4</a>
-          <a href="e5.html" class="btn btn-primary">Épreuve E5</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="f-logo"><span class="bracket">&lt;</span>AQ<span class="bracket">/&gt;</span></div>
-      <div class="f-copy">© <span class="js-year">2026</span> Alexis Quentin — BTS SIO SISR</div>
-      <div class="f-links">
-        <a href="https://www.linkedin.com/in/alexis-quentin-567057338/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="documents/Alexis_CV.pdf" download>CV</a>
-        <a href="apropos.html">À propos</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="nav.js"></script>
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
 </body>
 </html>

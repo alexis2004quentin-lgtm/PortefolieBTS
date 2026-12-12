@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2 Comptes AD et VPN</title>
+<meta name="claude:search" content="Fiche de réalisation R2 (épreuve E5) du portfolio BTS SIO SISR : Gestion des comptes Active Directory et des accès VPN pfSense. Besoin, démarche, sécurité, tests, bilan et compétences E5 mobilisées.">
+<meta name="description" content="Fiche de réalisation R2 (épreuve E5) du portfolio BTS SIO SISR : Gestion des comptes Active Directory et des accès VPN pfSense. Besoin, démarche, sécurité, tests, bilan et compétences E5 mobilisées.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep aria-current=page>Épreuve E5</a>
+<a href="e6.html" class=ep>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
+
+<div class="fhead">
+<a class="back" href="e5.html">← Épreuve E5 · toutes les réalisations</a>
+<p class="kicker" style="margin:18px 0 0">Épreuve E5</p>
+<h1><span class="tag">R2</span> Gestion des comptes Active Directory et des accès VPN pfSense</h1>
+</div>
+<section class="card">
+<dl class="meta">
+<div><dt>Contexte</dt><dd>Alternance · Asfalia</dd></div>
+<div><dt>Période</dt><dd>Depuis août 2025</dd></div>
+<div><dt>Mode</dt><dd>Au sein de l&#x27;équipe informatique</dd></div>
+<div><dt>Mon rôle</dt><dd>Création, modification et désactivation des accès</dd></div>
+</dl>
+<div style="margin-top:18px"><ul class="pills sm"><li>Active Directory</li><li>Groupes de sécurité</li><li>pfSense</li><li>VPN</li><li>macOS</li></ul></div>
+<figure class="dia"><figcaption>schéma · Les accès d’un nouveau collaborateur : annuaire, groupes et VPN.</figcaption><div class="sc"><svg class="net" viewBox="0 0 1000 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arrivée d&#x27;un collaborateur : compte créé dans l&#x27;Active Directory, ajouté aux groupes de son service qui donnent les droits, et compte VPN créé dans pfSense pour le télétravail."><path class="lk" d="M176 125 H206 V64 H236"/><path class="lk" d="M176 125 H206 V186 H236"/><path class="lk" d="M406 64 H466"/><path class="lk" d="M636 64 H696"/><path class="lk vpn" d="M406 186 H696"/><path class="lk dim" d="M866 186 H900 V125 H930"/><path class="lk dim" d="M866 64 H900 V125 H930"/><circle class="pkt" r="3.5"><animateMotion path="M176 125 H206 V64 H866" dur="4.4s" begin="0s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3.5"><animateMotion path="M866 186 H406" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/></circle><circle class="pkt g" r="3.5"><animateMotion path="M406 186 H866" dur="3.2s" begin="-2.7s" repeatCount="indefinite"/></circle><g class="n"><rect x="16" y="101" width="160" height="48" rx="8"/><text x="30" y="122">Arrivée</text><text class="s" x="30" y="138">nouveau collaborateur</text></g><g class="n core"><rect x="236" y="40" width="170" height="48" rx="8"/><text x="250" y="61">Active Directory</text><text class="s" x="250" y="77">bonne UO · nommage</text></g><g class="n"><rect x="466" y="40" width="170" height="48" rx="8"/><text x="480" y="61">Groupes</text><text class="s" x="480" y="77">ceux de son service</text></g><g class="n"><rect x="696" y="40" width="170" height="48" rx="8"/><text x="710" y="61">Ressources</text><text class="s" x="710" y="77">droits du service</text></g><g class="n"><rect x="236" y="162" width="170" height="48" rx="8"/><text x="250" y="183">pfSense</text><text class="s" x="250" y="199">compte VPN</text></g><g class="n"><rect x="696" y="162" width="170" height="48" rx="8"/><text x="710" y="183">MacBook</text><text class="s" x="710" y="199">en télétravail</text></g><g class="n ok"><rect x="930" y="101" width="56" height="48" rx="8"/><text x="948" y="129.5">OK</text></g><text class="el ok" x="551" y="178" text-anchor="middle">tunnel VPN</text><text class="el" x="436" y="32">droits donnés au groupe, jamais au compte</text><text class="el" x="16" y="236">au départ : compte AD désactivé (pas supprimé) et accès VPN retiré</text></svg></div></figure>
+</section>
+<div class="fiche">
+<nav class="toc" aria-label="Sommaire de la fiche"><b>Sommaire</b><ol><li><a href="#s1">Besoin</a></li><li><a href="#s2">Création d&#x27;un compte dans l&#x27;Active Directory</a></li><li><a href="#s3">Accès VPN avec pfSense</a></li><li><a href="#s4">Départ d&#x27;un collaborateur</a></li><li><a href="#s5">Vérifications</a></li><li><a href="#s6">Sécurité</a></li><li><a href="#s7">Bilan</a></li><li><a href="#s8">Compétences E5 mobilisées</a></li></ol></nav>
+<div class="sections"><section id="s1"><h2><span class="n">01</span>Besoin</h2><p>Un collaborateur qui arrive doit pouvoir se connecter dès son premier jour avec les bons accès, et seulement ceux-là. Ceux qui travaillent à distance ont besoin d'un accès VPN. Quand un collaborateur part, ses accès doivent être coupés.</p></section><section id="s2"><h2><span class="n">02</span>Création d&#x27;un compte dans l&#x27;Active Directory</h2><ol class="txt"><li>Je crée l'utilisateur dans la bonne unité d'organisation, en suivant la convention de nommage de l'entreprise.</li><li>Je l'ajoute aux groupes de son service : ce sont les groupes qui donnent les droits, jamais le compte directement.</li><li>Je donne un mot de passe initial que l'utilisateur doit changer à sa première connexion.</li><li>Je renseigne son service et sa fonction pour que le compte reste identifiable.</li></ol></section><section id="s3"><h2><span class="n">03</span>Accès VPN avec pfSense</h2><p>Le pare-feu pfSense gère l'accès à distance. Pour un utilisateur qui en a besoin, je crée son compte dans le gestionnaire d'utilisateurs de pfSense et je lui donne l'accès au VPN. Je vérifie ensuite avec lui la première connexion depuis son MacBook.</p></section><section id="s4"><h2><span class="n">04</span>Départ d&#x27;un collaborateur</h2><p>Le compte Active Directory est désactivé, pas supprimé tout de suite : on peut encore récupérer ses fichiers ou le réactiver en cas d'erreur. Son accès VPN est retiré dès son départ.</p></section><section id="s5"><h2><span class="n">05</span>Vérifications</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Test</th><th scope="col">Résultat attendu</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td data-l="Test">Première connexion du nouveau compte</td><td data-l="Résultat attendu">Changement de mot de passe demandé</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Accès aux ressources</td><td data-l="Résultat attendu">Celles de son service uniquement</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Connexion VPN depuis l'extérieur</td><td data-l="Résultat attendu">Tunnel établi, ressources internes joignables</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Test">Connexion avec un compte désactivé</td><td data-l="Résultat attendu">Refusée</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr></tbody></table></div></section><section id="s6"><h2><span class="n">06</span>Sécurité</h2><p><b>Moindre privilège</b> : les droits passent par les groupes du service ; un compte n'a que ce dont il a besoin.</p><p><b>Le VPN est une porte d'entrée depuis Internet</b> : un compte oublié après un départ est un risque. Ma veille (<a href="veille.html#f1">fiche 1, rapport de l'ANSSI sur la DGFiP</a>) montre qu'un identifiant volé suffit quand il n'y a pas de second facteur, et qu'un changement de mot de passe ne ferme pas une session déjà ouverte. Pour un compte compromis, il faut aussi fermer les sessions et désactiver le compte.</p></section><section id="s7"><h2><span class="n">07</span>Bilan</h2><p>Ces tâches paraissent simples, mais une erreur se voit tout de suite : un collaborateur bloqué le premier jour, ou un ancien salarié qui garde un accès. J'ai appris à suivre la procédure de l'entreprise à chaque fois et à vérifier après coup.</p><p>Piste d'amélioration : une revue régulière des comptes VPN pour repérer ceux qui ne servent plus.</p></section><section id="s8"><h2><span class="n">08</span>Compétences E5 mobilisées</h2><h3>Gérer le patrimoine informatique</h3><ul class="txt"><li>Mettre en place et vérifier les niveaux d&#x27;habilitation associés à un service</li></ul><h3>Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution</h3><ul class="txt"><li>Traiter des demandes concernant les services réseau et système, applicatifs</li></ul><h3>Mettre à disposition des utilisateurs un service informatique</h3><ul class="txt"><li>Déployer un service</li><li>Accompagner les utilisateurs dans la mise en place d&#x27;un service</li></ul></section><nav class="jump" aria-label="Autres fiches"><a href="r1-support-utilisateurs.html">← R1 · Support utilisateurs</a><a href="e5.html">Épreuve E5</a><a href="r4-parc-macbook.html">R4 · Parc de MacBook →</a></nav></div>
+</div>
+
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
+</body>
+</html>

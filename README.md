@@ -1,16 +1,16 @@
-# Portfolio — Alexis Quentin · BTS SIO SISR
+# Portfolio BTS SIO SISR · Alexis Quentin
 
-Portfolio web (HTML/CSS/JS, sans dépendance) présentant ma formation, mon
-alternance chez Asfalia et mes épreuves E4 / E5.
+Site en ligne : https://alexis2004quentin-lgtm.github.io/PortefolieBTS/
 
-🔗 **Site en ligne :** https://USERNAME.github.io/portfolio/
+Portfolio d'oral du BTS Services informatiques aux organisations, option SISR (session 2027) :
+alternance chez Asfalia (groupe Loiselet & Daigremont), épreuves E5 et E6, veille technologique.
 
 ## Pages
-- `index.html` — Accueil
-- `entreprise.html` — Alternance Asfalia
-- `e4.html` — Épreuve E4 (support & services) + tableau de synthèse
-- `e5.html` — Épreuve E5 (administration systèmes & réseaux)
-- `veille.html` — Veille technologique
-- `apropos.html` — Profil & parcours
-
-> Remplacer `USERNAME` par ton identifiant GitHub une fois le site publié.
+- `index.html` : accueil
+- `presentation.html` : parcours, projet professionnel, CV
+- `entreprise.html` : Asfalia, réseau du groupe, missions
+- `e5.html` : épreuve E5 (support et mise à disposition de services) et tableau de synthèse
+- `e6.html` : épreuve E6 (administration des systèmes et des réseaux)
+- `veille.html` : veille technologique sur le Zero Trust
+- `r1-…` à `r11-…` : fiches des réalisations
+- `documents/` : comptes rendus, CV, fiches E6 et tableau de synthèse

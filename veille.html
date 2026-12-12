@@ -1,185 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veille technologique — Alexis Quentin</title>
-  <meta name="description" content="Veille technologique d'Alexis Quentin : cybersécurité, réseaux, cloud, IA et développement." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Zero Trust</title>
+<meta name="claude:search" content="Veille technologique d&#x27;Alexis Quentin (BTS SIO SISR) sur le modèle Zero Trust : question de veille, méthode Inoreader et Obsidian, huit sources évaluées et quatre fiches de lecture (rapport ANSSI DGFiP, passkeys, VPN et ZTNA, segmentation).">
+<meta name="description" content="Veille technologique d&#x27;Alexis Quentin (BTS SIO SISR) sur le modèle Zero Trust : question de veille, méthode Inoreader et Obsidian, huit sources évaluées et quatre fiches de lecture (rapport ANSSI DGFiP, passkeys, VPN et ZTNA, segmentation).">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep>Épreuve E5</a>
+<a href="e6.html" class=ep>Épreuve E6</a>
+<a href="veille.html" aria-current=page>Veille</a>
+</nav>
+</div></header>
+<main>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo"><span class="bracket">&lt;</span>AQ<span class="bracket">/&gt;</span><span class="blink"></span></a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="entreprise.html">Entreprise</a></li>
-        <li><a href="e4.html">E4</a></li>
-        <li><a href="e5.html">E5</a></li>
-        <li><a href="veille.html">Veille</a></li>
-        <li><a href="apropos.html">À propos</a></li>
-      </ul>
-    </div>
-  </nav>
+<div>
+<p class="kicker">Veille technologique</p>
+<h1>Le Zero Trust appliqué aux accès en entreprise</h1>
+</div>
+<section class="question">
+<p class="kicker">Ma question de veille</p>
+<p>Comment le modèle Zero Trust change la sécurité des accès dans les réseaux d'entreprise : MFA résistant au phishing, postes administrés, segmentation et droits minimum ?</p>
+</section>
 
-  <header class="page-header">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">~/</a> / veille</div>
-      <h1>Veille <span class="hl">technologique</span></h1>
-      <p>Mes lectures et analyses sur la cybersécurité, les réseaux, le cloud et l'IA.</p>
-    </div>
-  </header>
+<div class="cols">
+<section class="card">
+<h2>Pourquoi ce thème</h2>
+<p>Je suis en SISR : je crée des comptes, des accès VPN et des réseaux séparés, en labo comme chez Asfalia. Les attaques récentes passent surtout par des identifiants volés ou par des accès distants mal protégés. Ce thème touche donc directement mon futur métier d'administrateur.</p>
+<p>J'ai écarté deux autres thèmes testés en atelier : SD-WAN contre MPLS, et l'IA générative dans les SI. Les trois trouvaient assez d'articles récents, mais le Zero Trust est celui qui rejoint le plus mes missions.</p>
+</section>
+<section class="card">
+<h2>Ma méthode</h2>
+<dl class="meta">
+<div><dt>Collecter</dt><dd>Inoreader, 8 sources classées par type</dd></div>
+<div><dt>Fréquence</dt><dd>10 min chaque matin pour trier les titres, 45 min le dimanche pour lire 2 ou 3 articles</dd></div>
+<div><dt>Conserver</dt><dd>Obsidian, étiquettes #mfa #segmentation #incident #outil</dd></div>
+<div><dt>Restituer</dt><dd>Une fiche par semaine, publiée sur cette page</dd></div>
+</dl>
+</section>
+</div>
 
-  <section class="section-pad">
-    <div class="container">
-      <!-- Terminal animé -->
-      <div class="terminal fade-in">
-        <div class="terminal-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="ttitle">aq@portfolio: ~/veille</span>
-        </div>
-        <div class="terminal-body" id="term" aria-label="Sortie terminal de veille"></div>
-      </div>
+<section class="card">
+<h2>Mes sources</h2>
+<p class="muted">Évaluées sur l'auteur, la date visible, la fiabilité, la fréquence et l'indépendance (1 = à recouper, 3 = référence).</p>
+<div class="scroll" style="margin-top:14px"><table class="stack">
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Langue</th><th scope="col">Fiabilité</th><th scope="col">Fréquence</th></tr></thead>
+<tbody><tr><td data-l="Source"><a href="https://cyber.gouv.fr">ANSSI – cyber.gouv.fr (guide « Modèle Zero Trust »)</a></td><td data-l="Type">Institutionnel</td><td data-l="Langue">FR</td><td data-l="Fiabilité">3/3</td><td data-l="Fréquence">Mensuelle</td></tr><tr><td data-l="Source"><a href="https://www.cert.ssi.gouv.fr">CERT-FR – alertes et avis</a></td><td data-l="Type">Institutionnel</td><td data-l="Langue">FR</td><td data-l="Fiabilité">3/3</td><td data-l="Fréquence">Quotidienne</td></tr><tr><td data-l="Source"><a href="https://www.it-connect.fr">IT-Connect</a></td><td data-l="Type">Presse spécialisée</td><td data-l="Langue">FR</td><td data-l="Fiabilité">3/3</td><td data-l="Fréquence">Quotidienne</td></tr><tr><td data-l="Source"><a href="https://www.lemagit.fr">LeMagIT – rubrique sécurité</a></td><td data-l="Type">Presse spécialisée</td><td data-l="Langue">FR</td><td data-l="Fiabilité">3/3</td><td data-l="Fréquence">Quotidienne</td></tr><tr><td data-l="Source"><a href="https://www.bleepingcomputer.com">BleepingComputer</a></td><td data-l="Type">Presse spécialisée</td><td data-l="Langue">EN</td><td data-l="Fiabilité">2/3</td><td data-l="Fréquence">Quotidienne</td></tr><tr><td data-l="Source"><a href="https://www.microsoft.com/security/blog">Microsoft Security Blog et Microsoft Learn</a></td><td data-l="Type">Éditeur</td><td data-l="Langue">EN</td><td data-l="Fiabilité">2/3</td><td data-l="Fréquence">Hebdomadaire</td></tr><tr><td data-l="Source"><a href="https://blog.cloudflare.com">Cloudflare Blog (Zero Trust)</a></td><td data-l="Type">Éditeur</td><td data-l="Langue">EN</td><td data-l="Fiabilité">2/3</td><td data-l="Fréquence">Hebdomadaire</td></tr><tr><td data-l="Source"><a href="https://www.reddit.com/r/sysadmin">Reddit r/sysadmin</a></td><td data-l="Type">Communauté</td><td data-l="Langue">EN</td><td data-l="Fiabilité">1/3</td><td data-l="Fréquence">Quotidienne</td></tr></tbody></table></div>
+</section>
 
-      <!-- Articles -->
-      <div class="section-head fade-in">
-        <span class="section-kicker">Articles</span>
-        <h2 class="section-title">3 articles <span class="hl">sélectionnés</span></h2>
-        <p class="section-subtitle">Triés par date décroissante.</p>
-      </div>
+<section>
+<h2 style="margin-bottom:18px">Mes fiches de lecture</h2>
+<div style="display:flex;flex-direction:column;gap:18px"><article class="vfiche" id="f1">
+<p class="when">Fiche 1 · lue le 17/11/2026 · IT-Connect · presse spécialisée FR</p>
+<h3>Cyberattaque DGFiP de l&#x27;été 2026 : ce que révèle le rapport de l&#x27;ANSSI</h3>
+<p class="small"><a href="https://www.it-connect.fr/rapport-anssi-cyberattaque-dgfip/">Florian Burnel, IT-Connect, 30/09/2026</a></p>
+<dl>
+<dt>Résumé</dt><dd>De mai à août 2026, un attaquant a volé des données de la DGFiP avec des identifiants d'agents piratés sur des appareils non gérés. Les portails n'avaient pas de MFA, ou un second facteur qui a été contourné. Un mot de passe réinitialisé ne coupait pas la session déjà ouverte. Pour l'ANSSI, l'attaque n'avait rien de sophistiqué.</dd>
+<dt>Analyse</dt><dd>Un identifiant valide suffisait pour entrer : aucune vérification du poste, du lieu ni de l'heure. C'est exactement ce que le Zero Trust veut éviter. Les mesures demandées par l'ANSSI (MFA par application ou clé physique, postes administrés uniquement, alertes selon l'adresse IP, droits minimum) concernent aussi toute entreprise qui ouvre des accès à distance à des prestataires.</dd>
+<dt>Impact pour moi</dt><dd>Dans mon labo, l'accès distant repose seulement sur identifiant et mot de passe : même faiblesse. Je dois traiter la réinitialisation d'un compte compromis comme un incident complet (session, poste, droits), pas comme un simple changement de mot de passe.</dd>
+<dt>Action menée</dt><dd>Test en labo : j'ai réinitialisé le mot de passe d'un utilisateur Active Directory connecté en RDP ; sa session est restée ouverte. J'ai ajouté à ma procédure de compte compromis : fermeture forcée des sessions (logoff), désactivation du compte, analyse du poste.</dd>
+</dl>
+</article><article class="vfiche" id="f2">
+<p class="when">Fiche 2 · lue le 24/11/2026 · Microsoft Learn · éditeur EN</p>
+<h3>Passkeys par défaut et fin des codes SMS fournis par Microsoft dans Entra ID</h3>
+<p class="small"><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement">« Passkeys by default and retirement of Microsoft-provided SMS and voice authentication », documentation Microsoft Entra ID</a></p>
+<dl>
+<dt>Résumé</dt><dd>Depuis le 1er septembre 2026, les passkeys sont la méthode de connexion proposée par défaut dans Microsoft Entra ID, l'annuaire des comptes professionnels Microsoft 365. Les utilisateurs du SMS ou de l'appel vocal sont invités à enregistrer une passkey. Le 1er février 2027, Microsoft arrête d'envoyer lui-même ces codes, sauf pour les administrateurs globaux et les utilisateurs externes (1er juillet 2027). Un utilisateur dont la seule méthode est le SMS devra alors enregistrer une passkey.</dd>
+<dt>Analyse</dt><dd>Un code SMS se vole : une fausse page de connexion le demande et le rejoue aussitôt sur le vrai site. Une passkey (standard FIDO2) est liée au vrai site et à l'appareil : sur une fausse page, elle ne fonctionne pas. C'est le « MFA résistant au phishing » que l'ANSSI réclamait dans le rapport sur la DGFiP (fiche 1). Le fait que Microsoft l'impose montre que ce n'est plus une recommandation mais la nouvelle norme.</dd>
+<dt>Impact pour moi</dt><dd>Toute organisation sur Microsoft 365 devra accompagner ses utilisateurs. Côté support, cela touche deux procédures : l'arrivée d'un collaborateur (enregistrer sa passkey, par exemple avec Touch ID sur un MacBook ou dans l'application Authenticator) et le changement ou la perte de poste (garder une seconde méthode pour ne pas bloquer l'utilisateur).</dd>
+<dt>Action menée</dt><dd>J'ai créé une passkey sur mon compte Microsoft personnel avec Touch ID et testé la connexion : le site demande mon empreinte, sans code à recopier. J'ai noté dans mes procédures qu'une méthode de secours doit toujours être enregistrée.</dd>
+</dl>
+</article><article class="vfiche" id="f3">
+<p class="when">Fiche 3 · lue le 01/12/2026 · LeMagIT · presse spécialisée FR</p>
+<h3>Ivanti Connect Secure : avancez à la case patch</h3>
+<p class="small"><a href="https://www.lemagit.fr/actualites/366652314/Ivanti-Connect-Secure-avancez-a-la-case-patch">Valéry Rieß-Marchive, LeMagIT, 15/10/2026</a></p>
+<dl>
+<dt>Résumé</dt><dd>Une faille (CVE-2026-104935) des passerelles VPN Ivanti Connect Secure permet d'exécuter des commandes sans être authentifié. Le correctif existe depuis juillet mais il est peu appliqué, et l'exploitation active a commencé au plus tard le 1er octobre 2026. L'attaquant efface ses traces dans les journaux et cherche les mots de passe LAPS et les clés de récupération BitLocker. Des milliers de passerelles restent exposées sur Internet, dont plusieurs centaines en France.</dd>
+<dt>Analyse</dt><dd>Une passerelle VPN est allumée en permanence face à Internet et, une fois franchie, ouvre l'accès au réseau entier. Le ZTNA (Zero Trust Network Access) inverse la logique : aucun port ouvert en entrée, et un accès donné application par application après vérification de l'identité et de l'état du poste. Le VPN ne disparaît pas pour autant (liaisons entre sites, administration), mais pour les utilisateurs nomades le ZTNA réduit ce qui est exposé.</dd>
+<dt>Impact pour moi</dt><dd>Chez Asfalia, je gère les utilisateurs VPN sur pfSense, un pare-feu lui aussi exposé à Internet. Ses mises à jour de sécurité sont prioritaires, et chaque compte VPN qui ne sert plus est une porte d'entrée de trop.</dd>
+<dt>Action menée</dt><dd>J'ai ajouté les avis de sécurité de Netgate, l'éditeur de pfSense, à mon Inoreader pour être prévenu des failles du pare-feu que j'utilise en entreprise.</dd>
+</dl>
+</article><article class="vfiche" id="f4">
+<p class="when">Fiche 4 · lue le 08/12/2026 · LeMagIT · presse spécialisée FR</p>
+<h3>Quand la cyberattaque commence dans les systèmes industriels</h3>
+<p class="small"><a href="https://www.lemagit.fr/actualites/366655567/Quand-la-cyberattaque-commence-dans-les-systemes-industriels">Valéry Rieß-Marchive, LeMagIT, 30/11/2026</a></p>
+<dl>
+<dt>Résumé</dt><dd>Début novembre 2026, une ville de la côte est des États-Unis a subi un rançongiciel parti d'une station d'eau potable. Le réseau industriel de la station, géré par un autre prestataire et non supervisé, était relié au réseau de la collectivité : l'attaquant est remonté par ce lien. Le chiffrement a été lancé depuis un poste sans agent de sécurité. Bilan : 40 postes et 8 serveurs isolés, 3 machines chiffrées puis restaurées, 45 machines épargnées ; les interconnexions n'ont été rétablies qu'après le nettoyage du réseau industriel.</dd>
+<dt>Analyse</dt><dd>Le chemin de l'attaque, c'est le lien entre deux réseaux qui se faisaient confiance. Ce qui a limité les dégâts, c'est l'isolement rapide des machines touchées. La segmentation consiste à le faire avant l'attaque : découper le réseau en zones et ne laisser passer entre elles que les flux nécessaires. La micro-segmentation va plus loin en appliquant ces règles machine par machine.</dd>
+<dt>Impact pour moi</dt><dd>Dans mes projets <a href="r9-vlan-stadiumcompany.html">Stadiumcompany</a> et <a href="r11-telephonie-ip-voxlan.html">VoxLAN</a>, les VLAN séparent bien les services, mais le routeur laisse tout passer entre eux : la segmentation n'est qu'à moitié faite tant qu'il n'y a pas de filtrage.</dd>
+<dt>Action menée</dt><dd>J'ai repris ma maquette Stadiumcompany et ajouté une ACL sur Router2 qui interdit au VLAN Wi-Fi de joindre le VLAN Administration : le ping du PC Wi-Fi vers l'administration est refusé, les autres flux passent toujours.</dd>
+</dl>
+</article></div>
+</section>
 
-      <div class="grid-3">
-        <!-- Article 1 — Cybersécurité / réseau -->
-        <article class="card article-card fade-in">
-          <div class="a-top">
-            <span class="cat c-red">🔴 Cybersécurité</span>
-            <span class="date">2026-05-18</span>
-          </div>
-          <h3>Zero Trust : repenser la sécurité des réseaux d'entreprise</h3>
-          <p>Le modèle « ne jamais faire confiance, toujours vérifier » s'impose dans les infrastructures. Segmentation, contrôle d'accès et authentification continue au cœur de la démarche SISR.</p>
-          <a class="source" href="https://www.cert.ssi.gouv.fr" target="_blank" rel="noopener">
-            ANSSI · CERT-FR <span class="arrow">→</span>
-          </a>
-        </article>
+<section class="card">
+<h2>Ce que ma veille montre</h2>
+<p>Sur ces quatre semaines, les attaques racontées n'ont rien de sophistiqué : un identifiant volé suffit à la DGFiP, une passerelle VPN non corrigée suffit chez les clients d'Ivanti, un lien mal cloisonné entre deux réseaux suffit dans une collectivité américaine. Les réponses vont toutes dans le même sens : un second facteur qui résiste au phishing (Microsoft impose les passkeys dans Entra ID entre 2026 et 2027), un accès donné application par application plutôt qu'au réseau entier, et des réseaux découpés en zones filtrées.</p>
+<p>Pour mon métier, j'en retiens trois réflexes : traiter un compte compromis comme un incident complet, mettre à jour en priorité tout ce qui est exposé sur Internet, et ne pas croire qu'un VLAN suffit sans filtrage entre les VLAN.</p>
+<p class="small muted">Atelier de veille complet (thèmes testés, sources, stratégie, première fiche) : <a href="documents/Atelier_veille_Zero_Trust.pdf">PDF</a>.</p>
+</section>
 
-        <!-- Article 2 — Réseaux / infrastructure -->
-        <article class="card article-card fade-in-2">
-          <div class="a-top">
-            <span class="cat c-blue">🔵 Réseaux</span>
-            <span class="date">2026-04-22</span>
-          </div>
-          <h3>SD-WAN vs MPLS : quelle architecture pour les sites distants ?</h3>
-          <p>Comparatif technique et économique entre SD-WAN et liaisons MPLS, avec retours d'expérience sur les migrations multisites et la qualité de service.</p>
-          <a class="source" href="https://www.networkworld.com" target="_blank" rel="noopener">
-            NetworkWorld <span class="arrow">→</span>
-          </a>
-        </article>
-
-        <!-- Article 3 — Intelligence Artificielle -->
-        <article class="card article-card fade-in-3">
-          <div class="a-top">
-            <span class="cat c-purple">🟣 Intelligence Artificielle</span>
-            <span class="date">2026-03-15</span>
-          </div>
-          <h3>IA générative dans les SI : souveraineté des données et cybersécurité</h3>
-          <p>Intégrer des assistants IA en entreprise sans compromettre la sécurité : conformité RGPD, localisation des données et nouveaux risques pour l'administration système.</p>
-          <a class="source" href="https://www.lemagit.fr" target="_blank" rel="noopener">
-            LeMagIT <span class="arrow">→</span>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="f-logo"><span class="bracket">&lt;</span>AQ<span class="bracket">/&gt;</span></div>
-      <div class="f-copy">© <span class="js-year">2026</span> Alexis Quentin — BTS SIO SISR</div>
-      <div class="f-links">
-        <a href="https://www.linkedin.com/in/alexis-quentin-567057338/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="documents/Alexis_CV.pdf" download>CV</a>
-        <a href="apropos.html">À propos</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="nav.js"></script>
-  <script>
-    /* Terminal typewriter (page veille) */
-    (function () {
-      const term = document.getElementById('term');
-      if (!term) return;
-
-      // Segments : { t: texte, c: classe optionnelle, nl: saut de ligne après }
-      const lines = [
-        [ {t:'aq@portfolio:~$ ', c:'usr'}, {t:'cat README.md', c:'cmd'} ],
-        [ {t:'# Veille Technologique — Alexis Quentin', c:'hl'} ],
-        [ {t:'Ce répertoire recense mes articles de veille technologique'} ],
-        [ {t:'sur la cybersécurité, les réseaux, le cloud et l\'IA.'} ],
-        [ {t:''} ],
-        [ {t:'aq@portfolio:~$ ', c:'usr'}, {t:'ls -la articles/', c:'cmd'} ],
-        [ {t:'✔ 3 articles trouvés', c:'ok'}, {t:' — triés par date (desc)'} ],
-        [ {t:'aq@portfolio:~$ ', c:'usr'}, {t:'', c:'cmd'} ]
-      ];
-
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let li = 0;
-
-      function makeCaret() {
-        const c = document.createElement('span');
-        c.className = 'term-caret';
-        return c;
-      }
-
-      function typeLine() {
-        if (li >= lines.length) {
-          term.appendChild(makeCaret());
-          return;
-        }
-        const segs = lines[li];
-        const lineEl = document.createElement('div');
-        term.appendChild(lineEl);
-        typeSegs(lineEl, segs, 0, function () {
-          li++;
-          setTimeout(typeLine, 180);
-        });
-      }
-
-      function typeSegs(lineEl, segs, si, done) {
-        if (si >= segs.length) return done();
-        const seg = segs[si];
-        const span = document.createElement('span');
-        if (seg.c) span.className = seg.c;
-        lineEl.appendChild(span);
-        let i = 0;
-        const txt = seg.t;
-        if (reduce || txt.length === 0) {
-          span.textContent = txt;
-          return typeSegs(lineEl, segs, si + 1, done);
-        }
-        (function typeChar() {
-          span.textContent = txt.slice(0, ++i);
-          if (i < txt.length) setTimeout(typeChar, 22);
-          else typeSegs(lineEl, segs, si + 1, done);
-        })();
-      }
-
-      // Démarre quand le terminal entre dans le viewport
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { typeLine(); obs.disconnect(); }
-          });
-        }, { threshold: 0.3 });
-        io.observe(term);
-      } else {
-        typeLine();
-      }
-    })();
-  </script>
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
 </body>
 </html>

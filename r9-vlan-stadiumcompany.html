@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R9 VLAN Stadiumcompany</title>
+<meta name="claude:search" content="Fiche de réalisation R9 (épreuve E6) du portfolio BTS SIO SISR : Réseau segmenté par VLAN pour Stadiumcompany. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="description" content="Fiche de réalisation R9 (épreuve E6) du portfolio BTS SIO SISR : Réseau segmenté par VLAN pour Stadiumcompany. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep>Épreuve E5</a>
+<a href="e6.html" class=ep aria-current=page>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
+
+<div class="fhead">
+<a class="back" href="e6.html">← Épreuve E6 · toutes les réalisations</a>
+<p class="kicker" style="margin:18px 0 0;color:var(--ok)">Épreuve E6</p>
+<h1><span class="tag e6">R9</span> Réseau segmenté par VLAN pour Stadiumcompany</h1>
+</div>
+<section class="card">
+<dl class="meta">
+<div><dt>Contexte</dt><dd>Formation · École IRIS (1re année)</dd></div>
+<div><dt>Période</dt><dd>Mars 2026</dd></div>
+<div><dt>Mode</dt><dd>Projet de cours</dd></div>
+<div><dt>Mon rôle</dt><dd>Plan d&#x27;adressage, configuration, tests</dd></div>
+</dl>
+<div style="margin-top:18px"><ul class="pills sm"><li>Packet Tracer</li><li>Cisco IOS</li><li>VLAN</li><li>VTP</li><li>802.1Q</li><li>VLSM</li><li>Routes statiques</li></ul></div>
+
+</section>
+<div class="fiche">
+<nav class="toc" aria-label="Sommaire de la fiche"><b>Sommaire</b><ol><li><a href="#s1">Fiche descriptive E6</a></li><li><a href="#s2">Besoin</a></li><li><a href="#s3">Analyse : le plan d&#x27;adressage</a></li><li><a href="#s4">Mise en œuvre</a></li><li><a href="#s5">Tests</a></li><li><a href="#s6">Sécurité</a></li><li><a href="#s7">Bilan</a></li><li><a href="#s8">Document complet</a></li><li><a href="#s9">Compétences E6 mobilisées</a></li><li><a href="#s10">Compétences du bloc 1 aussi mobilisées</a></li></ol></nav>
+<div class="sections"><section id="s1"><h2><span class="n">01</span>Fiche descriptive E6</h2><dl class="desc"><dt>Intitulé</dt><dd>Réseau segmenté par VLAN pour Stadiumcompany</dd><dt>Situation</dt><dd>Formation</dd><dt>Lieu de réalisation</dt><dd>École IRIS Paris, Cisco Packet Tracer</dd><dt>Période</dt><dd>Mars 2026</dd><dt>Modalité</dt><dd>Vécue, projet de cours</dd><dt>Contexte</dt><dd>StadiumCompany doit segmenter le réseau de son stade par service et le relier à deux sites distants.</dd><dt>Ressources et outils</dt><dd>Cisco Packet Tracer, routeurs et switchs Cisco, cahier des charges StadiumCompany.</dd><dt>Résultat attendu</dt><dd>Un VLAN par service, un routage inter-VLAN fonctionnel et des sites distants joignables.</dd><dt>Contraintes</dt><dd>Plage 172.20.0.0/22 imposée, nombre de postes par service à respecter, simulateur imposé.</dd><dt>Documentation</dt><dd><a href="documents/TP_VLAN_Stadiumcompany.pdf">Compte rendu VLAN Stadiumcompany, 11 pages (PDF)</a></dd></dl></section><section id="s2"><h2><span class="n">02</span>Besoin</h2><p>StadiumCompany gère un grand stade et ses services : équipes sportives, administration, restaurant, boutiques. Le réseau doit être segmenté, sécurisé et évolutif, et relier le stade à ses sites distants (billetterie et magasin de souvenirs) en isolant les services les uns des autres.</p><figure><img src="assets/img/vlan-topo.webp" alt="Figure 1 – Topologie : le stade (Router2, Switch2) et les deux sites distants." width="974" height="515" loading="lazy"><figcaption>Figure 1 – Topologie : le stade (Router2, Switch2) et les deux sites distants.</figcaption></figure></section><section id="s3"><h2><span class="n">03</span>Analyse : le plan d&#x27;adressage</h2><p>La plage 172.20.0.0/22 est découpée en sous-réseaux de tailles différentes selon le nombre de postes de chaque service (VLSM) : on ne gaspille pas d'adresses.</p><div class="scroll"><table class="stack"><thead><tr><th scope="col">Service</th><th scope="col">Besoin</th><th scope="col">Masque</th><th scope="col">Passerelle</th></tr></thead><tbody><tr><td data-l="Service">Administration</td><td data-l="Besoin">170</td><td data-l="Masque">/24</td><td data-l="Passerelle">172.20.0.254</td></tr><tr><td data-l="Service">Équipes</td><td data-l="Besoin">164</td><td data-l="Masque">/24</td><td data-l="Passerelle">172.20.1.254</td></tr><tr><td data-l="Service">Wi-Fi</td><td data-l="Besoin">100</td><td data-l="Masque">/25</td><td data-l="Passerelle">172.20.2.126</td></tr><tr><td data-l="Service">Caméras IP</td><td data-l="Besoin">80</td><td data-l="Masque">/25</td><td data-l="Passerelle">172.20.2.254</td></tr><tr><td data-l="Service">VIP-Presse</td><td data-l="Besoin">80</td><td data-l="Masque">/25</td><td data-l="Passerelle">172.20.3.126</td></tr><tr><td data-l="Service">Fournisseurs</td><td data-l="Besoin">44</td><td data-l="Masque">/26</td><td data-l="Passerelle">172.20.3.190</td></tr><tr><td data-l="Service">Restaurant</td><td data-l="Besoin">14</td><td data-l="Masque">/27</td><td data-l="Passerelle">172.20.3.222</td></tr></tbody></table></div></section><section id="s4"><h2><span class="n">04</span>Mise en œuvre</h2><ol class="txt"><li><b>Configuration de base</b> de chaque équipement : nom (hostname) et mot de passe <code>enable secret</code>.</li><li><b>VLAN 10 à 70</b>, un par service, et ports des PC en mode access.</li><li><b>VTP et trunks</b> : un switch serveur VTP diffuse les VLAN aux autres ; les liens entre switchs sont en trunk.</li><li><b>Routage inter-VLAN</b> sur Router2 : une sous-interface par VLAN (<code>fa0/0.10</code> à <code>fa0/0.70</code>), chacune passerelle de son service.</li><li><b>Sites distants</b> : liaisons série et routes statiques entre le stade, la billetterie et le magasin.</li></ol><div class="cmd">interface fa0/0.10
+ encapsulation dot1Q 10
+ ip address 172.20.0.254 255.255.255.0</div></section><section id="s5"><h2><span class="n">05</span>Tests</h2><p>Le PC7 du magasin (172.16.0.10) joint le PC de l'administration (172.20.0.10). Dans l'autre sens, les premiers essais échouent : le routeur 192.168.2.254 répond « Destination host unreachable », c'est-à-dire qu'il ne sait pas où envoyer le paquet. Après correction du routage, les pings passent.</p><figure><img src="assets/img/vlan-ping.webp" alt="Figure 2 – Ping du magasin vers l'administration : réponses reçues." width="696" height="700" loading="lazy"><figcaption>Figure 2 – Ping du magasin vers l'administration : réponses reçues.</figcaption></figure></section><section id="s6"><h2><span class="n">06</span>Sécurité</h2><p>Chaque service est isolé dans son VLAN et les équipements sont protégés par un mot de passe <code>enable secret</code>. Limite : le routeur inter-VLAN laisse passer tous les flux entre services. Il faudrait des listes de contrôle d'accès (ACL), par exemple pour empêcher le VLAN Wi-Fi d'atteindre l'administration (voir <a href="veille.html#f4">veille, fiche 4</a>).</p></section><section id="s7"><h2><span class="n">07</span>Bilan</h2><p>Ce projet m'a appris à partir d'un besoin (le nombre de postes par service) pour construire le plan d'adressage, puis à le traduire en VLAN et en routage. Je réutilise ces notions pour comprendre le réseau d'Asfalia, où la voix et les données circulent sur les mêmes switchs.</p></section><section id="s8"><h2><span class="n">08</span>Document complet</h2><p>Compte rendu complet du projet (compte rendu VLAN Stadiumcompany, 11 pages). <a href="documents/TP_VLAN_Stadiumcompany.pdf">Ouvrir ou télécharger le PDF</a>.</p>
+<iframe class="pdf" src="documents/TP_VLAN_Stadiumcompany.pdf#view=FitH" title="compte rendu VLAN Stadiumcompany, 11 pages" loading="lazy"></iframe></section><section id="s9"><h2><span class="n">09</span>Compétences E6 mobilisées</h2><div class="c6"><div class="it"><span class="cd">01</span><b>Concevoir une solution d&#x27;infrastructure réseau</b><p>Plan d&#x27;adressage VLSM calculé à partir du nombre de postes de chaque service.</p></div><div class="it"><span class="cd">02</span><b>Installer, tester et déployer une solution d&#x27;infrastructure réseau</b><p>VLAN 10 à 70, VTP, trunks, sous-interfaces 802.1Q, liaisons série et routes statiques, tests de ping entre sites.</p></div><div class="it"><span class="cd">03</span><b>Exploiter, dépanner et superviser une solution d&#x27;infrastructure réseau</b><p>Diagnostic d&#x27;un « Destination host unreachable » : route manquante identifiée puis corrigée.</p></div></div></section><section id="s10"><h2><span class="n">10</span>Compétences du bloc 1 aussi mobilisées</h2><p class="muted small">Elles figurent dans le <a href="e5.html#synthese">tableau de synthèse E5</a>.</p><h3>Travailler en mode projet</h3><ul class="txt"><li>Analyser les objectifs et les modalités d&#x27;organisation d&#x27;un projet</li></ul><h3>Mettre à disposition des utilisateurs un service informatique</h3><ul class="txt"><li>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service</li><li>Déployer un service</li></ul></section><nav class="jump" aria-label="Autres fiches"><a href="r7-dhcp-routage-nat.html">← R7 · DHCP, routage et NAT</a><a href="e6.html">Épreuve E6</a><a href="r10-haute-disponibilite.html">R10 · Haute disponibilité →</a></nav></div>
+</div>
+
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
+</body>
+</html>

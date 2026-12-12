@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R7 DHCP, routage et NAT</title>
+<meta name="claude:search" content="Fiche de réalisation R7 (épreuve E6) du portfolio BTS SIO SISR : Routeur Debian : DHCP, routage et NAT pour deux réseaux. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="description" content="Fiche de réalisation R7 (épreuve E6) du portfolio BTS SIO SISR : Routeur Debian : DHCP, routage et NAT pour deux réseaux. Fiche descriptive, démarche, tests, sécurité, bilan et compétences E6 mobilisées.">
+<meta name="author" content="Alexis Quentin">
+<meta name="theme-color" content="#060A12">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>alexis.quentin</a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="presentation.html">Présentation</a>
+<a href="entreprise.html">Entreprise</a>
+<a href="e5.html" class=ep>Épreuve E5</a>
+<a href="e6.html" class=ep aria-current=page>Épreuve E6</a>
+<a href="veille.html">Veille</a>
+</nav>
+</div></header>
+<main>
+
+<div class="fhead">
+<a class="back" href="e6.html">← Épreuve E6 · toutes les réalisations</a>
+<p class="kicker" style="margin:18px 0 0;color:var(--ok)">Épreuve E6</p>
+<h1><span class="tag e6">R7</span> Routeur Debian : DHCP, routage et NAT pour deux réseaux</h1>
+</div>
+<section class="card">
+<dl class="meta">
+<div><dt>Contexte</dt><dd>Formation · École IRIS (1re année)</dd></div>
+<div><dt>Période</dt><dd>Décembre 2025</dd></div>
+<div><dt>Mode</dt><dd>TP individuel</dd></div>
+<div><dt>Mon rôle</dt><dd>Installation, configuration, tests</dd></div>
+</dl>
+<div style="margin-top:18px"><ul class="pills sm"><li>Debian</li><li>isc-dhcp-server</li><li>nftables</li><li>VMware</li><li>Windows</li><li>Linux</li></ul></div>
+
+</section>
+<div class="fiche">
+<nav class="toc" aria-label="Sommaire de la fiche"><b>Sommaire</b><ol><li><a href="#s1">Fiche descriptive E6</a></li><li><a href="#s2">Besoin</a></li><li><a href="#s3">Architecture</a></li><li><a href="#s4">Mise en œuvre</a></li><li><a href="#s5">Tests</a></li><li><a href="#s6">Sécurité</a></li><li><a href="#s7">Bilan</a></li><li><a href="#s8">Document complet</a></li><li><a href="#s9">Compétences E6 mobilisées</a></li><li><a href="#s10">Compétences du bloc 1 aussi mobilisées</a></li></ol></nav>
+<div class="sections"><section id="s1"><h2><span class="n">01</span>Fiche descriptive E6</h2><dl class="desc"><dt>Intitulé</dt><dd>Routeur Debian : DHCP, routage et NAT pour deux réseaux</dd><dt>Situation</dt><dd>Formation</dd><dt>Lieu de réalisation</dt><dd>École IRIS Paris, machines virtuelles VMware</dd><dt>Période</dt><dd>Décembre 2025</dd><dt>Modalité</dt><dd>Vécue, TP individuel</dd><dt>Contexte</dt><dd>Deux réseaux locaux doivent recevoir leurs adresses automatiquement et sortir sur Internet par un routeur Debian.</dd><dt>Ressources et outils</dt><dd>VMware, Debian (isc-dhcp-server, nftables), un client Windows et un client Linux, sujet du TP.</dd><dt>Résultat attendu</dt><dd>Chaque client reçoit une adresse de son réseau, joint l&#x27;autre réseau et sort sur Internet.</dd><dt>Contraintes</dt><dd>Adresses privées 172.20.x.x imposées, un seul routeur à trois interfaces, durée du TP.</dd><dt>Documentation</dt><dd><a href="documents/TP_DHCP_Routage_NAT_Debian.pdf">Compte rendu DHCP, routage et NAT, 12 pages (PDF)</a></dd></dl></section><section id="s2"><h2><span class="n">02</span>Besoin</h2><p>Deux réseaux locaux, l'un pour un poste Windows, l'autre pour un poste Linux, doivent recevoir automatiquement leur adresse IP et sortir sur Internet par un routeur Debian. Les adresses des postes (172.20.x.x) sont privées : sans traduction d'adresses, elles ne peuvent pas circuler sur Internet.</p><figure><img src="assets/img/dhcp-schema.webp" alt="Figure 1 – Schéma du TP : le routeur Debian entre le segment Windows et le segment Linux." width="1136" height="552" loading="lazy"><figcaption>Figure 1 – Schéma du TP : le routeur Debian entre le segment Windows et le segment Linux.</figcaption></figure></section><section id="s3"><h2><span class="n">03</span>Architecture</h2><p>Trois machines virtuelles : le routeur Debian et deux clients (Windows et Linux graphique) configurés en DHCP.</p><div class="scroll"><table class="stack"><thead><tr><th scope="col">Interface du routeur</th><th scope="col">Adresse</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td data-l="Interface du routeur">ens160</td><td data-l="Adresse">DHCP (VMware)</td><td data-l="Rôle">Sortie vers Internet (WAN)</td></tr><tr><td data-l="Interface du routeur">ens161</td><td data-l="Adresse">172.20.57.254/24</td><td data-l="Rôle">Passerelle du réseau Linux</td></tr><tr><td data-l="Interface du routeur">ens256</td><td data-l="Adresse">172.20.47.254/24</td><td data-l="Rôle">Passerelle du réseau Windows</td></tr></tbody></table></div></section><section id="s4"><h2><span class="n">04</span>Mise en œuvre</h2><ol class="txt"><li><b>DHCP</b> : installation de <code>isc-dhcp-server</code>, puis deux étendues dans <code>/etc/dhcp/dhcpd.conf</code> (172.20.57.0/24 et 172.20.47.0/24) avec leur passerelle. Service activé au démarrage et vérifié <i>active (running)</i>.</li><li><b>Adresses fixes</b> des interfaces LAN dans <code>/etc/network/interfaces</code>.</li><li><b>Routage</b> : <code>net.ipv4.ip_forward=1</code>, rendu permanent dans <code>/etc/sysctl.conf</code>.</li><li><b>NAT</b> : table nftables avec une règle <code>masquerade</code> sur l'interface de sortie ens160, sauvegardée dans <code>/etc/nftables.conf</code> pour être rechargée au démarrage.</li></ol><div class="cmd">apt install isc-dhcp-server
+systemctl enable isc-dhcp-server
+sysctl -w net.ipv4.ip_forward=1
+nft list ruleset &gt; /etc/nftables.conf</div><figure><img src="assets/img/dhcp-conf.webp" alt="Figure 2 – Les deux étendues déclarées dans dhcpd.conf." width="1600" height="1048" loading="lazy"><figcaption>Figure 2 – Les deux étendues déclarées dans dhcpd.conf.</figcaption></figure><p>Point d'attention : le service ne lit que <code>/etc/dhcp/dhcpd.conf</code> ; un fichier mal nommé est ignoré.</p></section><section id="s5"><h2><span class="n">05</span>Tests</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Depuis</th><th scope="col">Test</th><th scope="col">Ce que ça prouve</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td data-l="Depuis">Client Windows</td><td data-l="Test">ping de sa passerelle</td><td data-l="Ce que ça prouve">Le DHCP a donné une adresse dans le bon réseau</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Depuis">Client Windows</td><td data-l="Test">ping 1.1.1.1</td><td data-l="Ce que ça prouve">Le routage et le NAT fonctionnent</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Depuis">Client Linux</td><td data-l="Test">ping de la passerelle côté Windows</td><td data-l="Ce que ça prouve">Le routeur relie les deux réseaux</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Depuis">Client Linux</td><td data-l="Test">ping 1.1.1.1</td><td data-l="Ce que ça prouve">Sortie Internet par NAT</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr><tr><td data-l="Depuis">Routeur</td><td data-l="Test">ping 1.1.1.1</td><td data-l="Ce que ça prouve">Le routeur lui-même a accès à Internet</td><td data-l="Résultat"><span class="ok">Conforme</span></td></tr></tbody></table></div><figure><img src="assets/img/dhcp-test.webp" alt="Figure 3 – Tests depuis le client Windows : passerelle puis Internet." width="816" height="637" loading="lazy"><figcaption>Figure 3 – Tests depuis le client Windows : passerelle puis Internet.</figcaption></figure></section><section id="s6"><h2><span class="n">06</span>Sécurité</h2><p>Les deux postes sont dans des réseaux séparés. En revanche, la chaîne <code>forward</code> de nftables est restée en politique <i>accept</i> : le routeur laisse passer tous les flux entre les deux réseaux et vers Internet. En entreprise, j'ajouterais un filtrage pour n'autoriser que les flux nécessaires.</p></section><section id="s7"><h2><span class="n">07</span>Bilan</h2><p>Ce TP m'a fait comprendre ce que fait un routeur d'entreprise : distribuer les adresses, router et traduire. Je retrouve le DHCP chez Asfalia pour les téléphones IP (<a href="r3-telephones-ip-mitel.html">R3</a>).</p></section><section id="s8"><h2><span class="n">08</span>Document complet</h2><p>Compte rendu complet du projet (compte rendu DHCP, routage et NAT, 12 pages). <a href="documents/TP_DHCP_Routage_NAT_Debian.pdf">Ouvrir ou télécharger le PDF</a>.</p>
+<iframe class="pdf" src="documents/TP_DHCP_Routage_NAT_Debian.pdf#view=FitH" title="compte rendu DHCP, routage et NAT, 12 pages" loading="lazy"></iframe></section><section id="s9"><h2><span class="n">09</span>Compétences E6 mobilisées</h2><div class="c6"><div class="it off"><span class="cd">01</span><b>Concevoir une solution d&#x27;infrastructure réseau</b><p>Non mobilisée dans cette réalisation.</p></div><div class="it"><span class="cd">02</span><b>Installer, tester et déployer une solution d&#x27;infrastructure réseau</b><p>Installation du DHCP (deux étendues), adresses fixes des interfaces, routage et NAT nftables rendus permanents, tests de ping.</p></div><div class="it"><span class="cd">03</span><b>Exploiter, dépanner et superviser une solution d&#x27;infrastructure réseau</b><p>Vérification de l&#x27;état du service et des baux distribués, tests depuis chaque réseau vers la passerelle et Internet.</p></div></div></section><section id="s10"><h2><span class="n">10</span>Compétences du bloc 1 aussi mobilisées</h2><p class="muted small">Elles figurent dans le <a href="e5.html#synthese">tableau de synthèse E5</a>.</p><h3>Mettre à disposition des utilisateurs un service informatique</h3><ul class="txt"><li>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service</li><li>Déployer un service</li></ul></section><nav class="jump" aria-label="Autres fiches"><a href="r6-baies-reseau.html">← R6 · Interventions en baie</a><a href="e6.html">Épreuve E6</a><a href="r9-vlan-stadiumcompany.html">R9 · VLAN Stadiumcompany →</a></nav></div>
+</div>
+
+</main>
+<footer><div class="in">
+<span>Alexis Quentin · BTS SIO SISR · École IRIS Paris · session 2027</span>
+<span><a href="https://www.linkedin.com/in/alexis-quentin-567057338/">LinkedIn</a> · <a href="documents/CV_Alexis_Quentin.pdf">CV (PDF)</a></span>
+</div></footer>
+</body>
+</html>
